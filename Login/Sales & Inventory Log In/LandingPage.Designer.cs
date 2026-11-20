@@ -104,11 +104,11 @@
             // lblLogout
             // 
             this.lblLogout.AutoSize = true;
-            this.lblLogout.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLogout.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblLogout.ForeColor = System.Drawing.Color.Navy;
             this.lblLogout.Location = new System.Drawing.Point(91, 21);
             this.lblLogout.Name = "lblLogout";
-            this.lblLogout.Size = new System.Drawing.Size(50, 13);
+            this.lblLogout.Size = new System.Drawing.Size(58, 16);
             this.lblLogout.TabIndex = 8;
             this.lblLogout.Text = "Log out";
             // 
@@ -123,11 +123,11 @@
             // lblReports
             // 
             this.lblReports.AutoSize = true;
-            this.lblReports.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblReports.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblReports.ForeColor = System.Drawing.Color.Navy;
             this.lblReports.Location = new System.Drawing.Point(90, 22);
             this.lblReports.Name = "lblReports";
-            this.lblReports.Size = new System.Drawing.Size(51, 13);
+            this.lblReports.Size = new System.Drawing.Size(62, 16);
             this.lblReports.TabIndex = 8;
             this.lblReports.Text = "Reports";
             // 
@@ -142,11 +142,11 @@
             // lblInventoryUpdate
             // 
             this.lblInventoryUpdate.AutoSize = true;
-            this.lblInventoryUpdate.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblInventoryUpdate.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblInventoryUpdate.ForeColor = System.Drawing.Color.Navy;
             this.lblInventoryUpdate.Location = new System.Drawing.Point(61, 20);
             this.lblInventoryUpdate.Name = "lblInventoryUpdate";
-            this.lblInventoryUpdate.Size = new System.Drawing.Size(105, 13);
+            this.lblInventoryUpdate.Size = new System.Drawing.Size(125, 16);
             this.lblInventoryUpdate.TabIndex = 7;
             this.lblInventoryUpdate.Text = "Inventory Update";
             // 
@@ -161,11 +161,11 @@
             // lblPayment
             // 
             this.lblPayment.AutoSize = true;
-            this.lblPayment.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPayment.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPayment.ForeColor = System.Drawing.Color.Navy;
             this.lblPayment.Location = new System.Drawing.Point(86, 23);
             this.lblPayment.Name = "lblPayment";
-            this.lblPayment.Size = new System.Drawing.Size(55, 13);
+            this.lblPayment.Size = new System.Drawing.Size(67, 16);
             this.lblPayment.TabIndex = 6;
             this.lblPayment.Text = "Payment";
             // 
@@ -180,11 +180,11 @@
             // lblSalesTransaction
             // 
             this.lblSalesTransaction.AutoSize = true;
-            this.lblSalesTransaction.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSalesTransaction.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSalesTransaction.ForeColor = System.Drawing.Color.Navy;
-            this.lblSalesTransaction.Location = new System.Drawing.Point(61, 24);
+            this.lblSalesTransaction.Location = new System.Drawing.Point(52, 23);
             this.lblSalesTransaction.Name = "lblSalesTransaction";
-            this.lblSalesTransaction.Size = new System.Drawing.Size(109, 13);
+            this.lblSalesTransaction.Size = new System.Drawing.Size(133, 16);
             this.lblSalesTransaction.TabIndex = 5;
             this.lblSalesTransaction.Text = "Sales Transaction";
             // 
@@ -199,11 +199,11 @@
             // lblProductManagement
             // 
             this.lblProductManagement.AutoSize = true;
-            this.lblProductManagement.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblProductManagement.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblProductManagement.ForeColor = System.Drawing.Color.Navy;
-            this.lblProductManagement.Location = new System.Drawing.Point(52, 22);
+            this.lblProductManagement.Location = new System.Drawing.Point(42, 22);
             this.lblProductManagement.Name = "lblProductManagement";
-            this.lblProductManagement.Size = new System.Drawing.Size(127, 13);
+            this.lblProductManagement.Size = new System.Drawing.Size(153, 16);
             this.lblProductManagement.TabIndex = 4;
             this.lblProductManagement.Text = "Product Management";
             // 
