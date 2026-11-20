@@ -64,7 +64,7 @@
             this.panel1.Controls.Add(this.label1);
             this.panel1.Location = new System.Drawing.Point(-3, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(723, 33);
+            this.panel1.Size = new System.Drawing.Size(1089, 33);
             this.panel1.TabIndex = 18;
             // 
             // label1
@@ -89,9 +89,9 @@
             this.panel2.Controls.Add(this.label3);
             this.panel2.Controls.Add(this.label2);
             this.panel2.Controls.Add(this.label8);
-            this.panel2.Location = new System.Drawing.Point(-3, 39);
+            this.panel2.Location = new System.Drawing.Point(2, 39);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(723, 76);
+            this.panel2.Size = new System.Drawing.Size(1076, 140);
             this.panel2.TabIndex = 19;
             // 
             // btnInventoryReport
@@ -99,9 +99,9 @@
             this.btnInventoryReport.BackColor = System.Drawing.Color.Navy;
             this.btnInventoryReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnInventoryReport.ForeColor = System.Drawing.Color.White;
-            this.btnInventoryReport.Location = new System.Drawing.Point(570, 25);
+            this.btnInventoryReport.Location = new System.Drawing.Point(847, 41);
             this.btnInventoryReport.Name = "btnInventoryReport";
-            this.btnInventoryReport.Size = new System.Drawing.Size(135, 36);
+            this.btnInventoryReport.Size = new System.Drawing.Size(188, 52);
             this.btnInventoryReport.TabIndex = 20;
             this.btnInventoryReport.Text = "Inventory Report";
             this.btnInventoryReport.UseVisualStyleBackColor = false;
@@ -111,23 +111,23 @@
             this.btnSalesReport.BackColor = System.Drawing.Color.Navy;
             this.btnSalesReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSalesReport.ForeColor = System.Drawing.Color.White;
-            this.btnSalesReport.Location = new System.Drawing.Point(429, 25);
+            this.btnSalesReport.Location = new System.Drawing.Point(602, 41);
             this.btnSalesReport.Name = "btnSalesReport";
-            this.btnSalesReport.Size = new System.Drawing.Size(135, 36);
+            this.btnSalesReport.Size = new System.Drawing.Size(188, 52);
             this.btnSalesReport.TabIndex = 19;
             this.btnSalesReport.Text = "Sales Report";
             this.btnSalesReport.UseVisualStyleBackColor = false;
             // 
             // dtpEndDate
             // 
-            this.dtpEndDate.Location = new System.Drawing.Point(219, 41);
+            this.dtpEndDate.Location = new System.Drawing.Point(346, 73);
             this.dtpEndDate.Name = "dtpEndDate";
             this.dtpEndDate.Size = new System.Drawing.Size(197, 20);
             this.dtpEndDate.TabIndex = 17;
             // 
             // dtpStartDate
             // 
-            this.dtpStartDate.Location = new System.Drawing.Point(17, 41);
+            this.dtpStartDate.Location = new System.Drawing.Point(77, 73);
             this.dtpStartDate.Name = "dtpStartDate";
             this.dtpStartDate.Size = new System.Drawing.Size(196, 20);
             this.dtpStartDate.TabIndex = 16;
@@ -135,30 +135,32 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(216, 25);
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(343, 41);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(55, 13);
+            this.label3.Size = new System.Drawing.Size(66, 16);
             this.label3.TabIndex = 15;
             this.label3.Text = "End Date:";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(14, 25);
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(74, 41);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(56, 13);
+            this.label2.Size = new System.Drawing.Size(67, 16);
             this.label2.TabIndex = 14;
             this.label2.Text = "Start date:";
             // 
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label8.ForeColor = System.Drawing.Color.Navy;
             this.label8.Location = new System.Drawing.Point(2, 0);
             this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(87, 15);
+            this.label8.Size = new System.Drawing.Size(102, 18);
             this.label8.TabIndex = 13;
             this.label8.Text = "Report Filter";
             // 
@@ -167,9 +169,9 @@
             this.panel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
             this.panel3.Controls.Add(this.lblTotalSalesAmount);
             this.panel3.Controls.Add(this.label10);
-            this.panel3.Location = new System.Drawing.Point(-3, 121);
+            this.panel3.Location = new System.Drawing.Point(2, 185);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(321, 65);
+            this.panel3.Size = new System.Drawing.Size(543, 85);
             this.panel3.TabIndex = 20;
             this.panel3.Paint += new System.Windows.Forms.PaintEventHandler(this.panel3_Paint);
             // 
@@ -178,7 +180,7 @@
             this.lblTotalSalesAmount.AutoSize = true;
             this.lblTotalSalesAmount.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalSalesAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
-            this.lblTotalSalesAmount.Location = new System.Drawing.Point(106, 29);
+            this.lblTotalSalesAmount.Location = new System.Drawing.Point(241, 34);
             this.lblTotalSalesAmount.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTotalSalesAmount.Name = "lblTotalSalesAmount";
             this.lblTotalSalesAmount.Size = new System.Drawing.Size(63, 24);
@@ -190,7 +192,7 @@
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
-            this.label10.Location = new System.Drawing.Point(2, 10);
+            this.label10.Location = new System.Drawing.Point(18, 10);
             this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(98, 18);
@@ -202,9 +204,9 @@
             this.panel4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
             this.panel4.Controls.Add(this.lblTotalProductsCount);
             this.panel4.Controls.Add(this.label5);
-            this.panel4.Location = new System.Drawing.Point(324, 121);
+            this.panel4.Location = new System.Drawing.Point(551, 185);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(396, 65);
+            this.panel4.Size = new System.Drawing.Size(527, 85);
             this.panel4.TabIndex = 21;
             // 
             // lblTotalProductsCount
@@ -212,7 +214,7 @@
             this.lblTotalProductsCount.AutoSize = true;
             this.lblTotalProductsCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalProductsCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
-            this.lblTotalProductsCount.Location = new System.Drawing.Point(174, 29);
+            this.lblTotalProductsCount.Location = new System.Drawing.Point(265, 34);
             this.lblTotalProductsCount.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTotalProductsCount.Name = "lblTotalProductsCount";
             this.lblTotalProductsCount.Size = new System.Drawing.Size(21, 24);
@@ -224,7 +226,7 @@
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
-            this.label5.Location = new System.Drawing.Point(2, 10);
+            this.label5.Location = new System.Drawing.Point(13, 10);
             this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(191, 18);
@@ -239,9 +241,9 @@
             this.panel5.Controls.Add(this.btnGenerateReport);
             this.panel5.Controls.Add(this.dgvReportRecords);
             this.panel5.Controls.Add(this.label7);
-            this.panel5.Location = new System.Drawing.Point(-3, 192);
+            this.panel5.Location = new System.Drawing.Point(2, 276);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(723, 222);
+            this.panel5.Size = new System.Drawing.Size(1076, 366);
             this.panel5.TabIndex = 22;
             // 
             // btnCloseReport
@@ -249,9 +251,9 @@
             this.btnCloseReport.BackColor = System.Drawing.Color.Navy;
             this.btnCloseReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCloseReport.ForeColor = System.Drawing.Color.White;
-            this.btnCloseReport.Location = new System.Drawing.Point(592, 187);
+            this.btnCloseReport.Location = new System.Drawing.Point(904, 312);
             this.btnCloseReport.Name = "btnCloseReport";
-            this.btnCloseReport.Size = new System.Drawing.Size(113, 32);
+            this.btnCloseReport.Size = new System.Drawing.Size(146, 43);
             this.btnCloseReport.TabIndex = 25;
             this.btnCloseReport.Text = "Close";
             this.btnCloseReport.UseVisualStyleBackColor = false;
@@ -261,9 +263,9 @@
             this.btnPrintReport.BackColor = System.Drawing.Color.Navy;
             this.btnPrintReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPrintReport.ForeColor = System.Drawing.Color.White;
-            this.btnPrintReport.Location = new System.Drawing.Point(158, 187);
+            this.btnPrintReport.Location = new System.Drawing.Point(221, 312);
             this.btnPrintReport.Name = "btnPrintReport";
-            this.btnPrintReport.Size = new System.Drawing.Size(113, 32);
+            this.btnPrintReport.Size = new System.Drawing.Size(151, 43);
             this.btnPrintReport.TabIndex = 24;
             this.btnPrintReport.Text = "Print";
             this.btnPrintReport.UseVisualStyleBackColor = false;
@@ -273,9 +275,9 @@
             this.btnGenerateReport.BackColor = System.Drawing.Color.Navy;
             this.btnGenerateReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnGenerateReport.ForeColor = System.Drawing.Color.White;
-            this.btnGenerateReport.Location = new System.Drawing.Point(31, 187);
+            this.btnGenerateReport.Location = new System.Drawing.Point(32, 312);
             this.btnGenerateReport.Name = "btnGenerateReport";
-            this.btnGenerateReport.Size = new System.Drawing.Size(116, 32);
+            this.btnGenerateReport.Size = new System.Drawing.Size(151, 43);
             this.btnGenerateReport.TabIndex = 23;
             this.btnGenerateReport.Text = "Generate";
             this.btnGenerateReport.UseVisualStyleBackColor = false;
@@ -283,20 +285,20 @@
             // dgvReportRecords
             // 
             this.dgvReportRecords.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvReportRecords.Location = new System.Drawing.Point(5, 15);
+            this.dgvReportRecords.Location = new System.Drawing.Point(5, 18);
             this.dgvReportRecords.Name = "dgvReportRecords";
-            this.dgvReportRecords.Size = new System.Drawing.Size(718, 169);
+            this.dgvReportRecords.Size = new System.Drawing.Size(1064, 288);
             this.dgvReportRecords.TabIndex = 22;
             // 
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.ForeColor = System.Drawing.Color.Navy;
             this.label7.Location = new System.Drawing.Point(2, -3);
             this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(107, 15);
+            this.label7.Size = new System.Drawing.Size(128, 18);
             this.label7.TabIndex = 21;
             this.label7.Text = "Report Records";
             // 
@@ -304,7 +306,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(715, 409);
+            this.ClientSize = new System.Drawing.Size(1083, 643);
             this.Controls.Add(this.panel5);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel3);
@@ -312,7 +314,6 @@
             this.Controls.Add(this.panel1);
             this.Name = "Reports_Form";
             this.Text = "Reports_Form";
-           
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);

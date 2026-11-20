@@ -61,9 +61,9 @@
             // 
             this.panel1.BackColor = System.Drawing.Color.Navy;
             this.panel1.Controls.Add(this.lblWelcome);
-            this.panel1.Location = new System.Drawing.Point(145, -5);
+            this.panel1.Location = new System.Drawing.Point(244, -5);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(752, 34);
+            this.panel1.Size = new System.Drawing.Size(1161, 34);
             this.panel1.TabIndex = 15;
             // 
             // lblWelcome
@@ -90,15 +90,15 @@
             this.panel2.Controls.Add(this.pictureBox1);
             this.panel2.Location = new System.Drawing.Point(-2, -5);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(150, 488);
+            this.panel2.Size = new System.Drawing.Size(247, 736);
             this.panel2.TabIndex = 16;
             // 
             // pnlLogoutMenu
             // 
             this.pnlLogoutMenu.Controls.Add(this.lblLogout);
-            this.pnlLogoutMenu.Location = new System.Drawing.Point(0, 374);
+            this.pnlLogoutMenu.Location = new System.Drawing.Point(0, 602);
             this.pnlLogoutMenu.Name = "pnlLogoutMenu";
-            this.pnlLogoutMenu.Size = new System.Drawing.Size(150, 36);
+            this.pnlLogoutMenu.Size = new System.Drawing.Size(247, 54);
             this.pnlLogoutMenu.TabIndex = 11;
             // 
             // lblLogout
@@ -106,7 +106,7 @@
             this.lblLogout.AutoSize = true;
             this.lblLogout.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblLogout.ForeColor = System.Drawing.Color.Navy;
-            this.lblLogout.Location = new System.Drawing.Point(37, 10);
+            this.lblLogout.Location = new System.Drawing.Point(91, 21);
             this.lblLogout.Name = "lblLogout";
             this.lblLogout.Size = new System.Drawing.Size(50, 13);
             this.lblLogout.TabIndex = 8;
@@ -115,9 +115,9 @@
             // pnlReportsMenu
             // 
             this.pnlReportsMenu.Controls.Add(this.lblReports);
-            this.pnlReportsMenu.Location = new System.Drawing.Point(0, 332);
+            this.pnlReportsMenu.Location = new System.Drawing.Point(0, 522);
             this.pnlReportsMenu.Name = "pnlReportsMenu";
-            this.pnlReportsMenu.Size = new System.Drawing.Size(150, 36);
+            this.pnlReportsMenu.Size = new System.Drawing.Size(247, 58);
             this.pnlReportsMenu.TabIndex = 10;
             // 
             // lblReports
@@ -125,7 +125,7 @@
             this.lblReports.AutoSize = true;
             this.lblReports.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblReports.ForeColor = System.Drawing.Color.Navy;
-            this.lblReports.Location = new System.Drawing.Point(37, 11);
+            this.lblReports.Location = new System.Drawing.Point(90, 22);
             this.lblReports.Name = "lblReports";
             this.lblReports.Size = new System.Drawing.Size(51, 13);
             this.lblReports.TabIndex = 8;
@@ -134,9 +134,9 @@
             // pnlInventoryMenu
             // 
             this.pnlInventoryMenu.Controls.Add(this.lblInventoryUpdate);
-            this.pnlInventoryMenu.Location = new System.Drawing.Point(0, 290);
+            this.pnlInventoryMenu.Location = new System.Drawing.Point(0, 444);
             this.pnlInventoryMenu.Name = "pnlInventoryMenu";
-            this.pnlInventoryMenu.Size = new System.Drawing.Size(150, 36);
+            this.pnlInventoryMenu.Size = new System.Drawing.Size(247, 52);
             this.pnlInventoryMenu.TabIndex = 9;
             // 
             // lblInventoryUpdate
@@ -144,7 +144,7 @@
             this.lblInventoryUpdate.AutoSize = true;
             this.lblInventoryUpdate.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblInventoryUpdate.ForeColor = System.Drawing.Color.Navy;
-            this.lblInventoryUpdate.Location = new System.Drawing.Point(23, 12);
+            this.lblInventoryUpdate.Location = new System.Drawing.Point(61, 20);
             this.lblInventoryUpdate.Name = "lblInventoryUpdate";
             this.lblInventoryUpdate.Size = new System.Drawing.Size(105, 13);
             this.lblInventoryUpdate.TabIndex = 7;
@@ -153,9 +153,9 @@
             // pnlPaymentMenu
             // 
             this.pnlPaymentMenu.Controls.Add(this.lblPayment);
-            this.pnlPaymentMenu.Location = new System.Drawing.Point(0, 248);
+            this.pnlPaymentMenu.Location = new System.Drawing.Point(0, 364);
             this.pnlPaymentMenu.Name = "pnlPaymentMenu";
-            this.pnlPaymentMenu.Size = new System.Drawing.Size(150, 36);
+            this.pnlPaymentMenu.Size = new System.Drawing.Size(247, 56);
             this.pnlPaymentMenu.TabIndex = 8;
             // 
             // lblPayment
@@ -163,7 +163,7 @@
             this.lblPayment.AutoSize = true;
             this.lblPayment.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPayment.ForeColor = System.Drawing.Color.Navy;
-            this.lblPayment.Location = new System.Drawing.Point(37, 13);
+            this.lblPayment.Location = new System.Drawing.Point(86, 23);
             this.lblPayment.Name = "lblPayment";
             this.lblPayment.Size = new System.Drawing.Size(55, 13);
             this.lblPayment.TabIndex = 6;
@@ -172,9 +172,9 @@
             // pnlSalesMenu
             // 
             this.pnlSalesMenu.Controls.Add(this.lblSalesTransaction);
-            this.pnlSalesMenu.Location = new System.Drawing.Point(0, 206);
+            this.pnlSalesMenu.Location = new System.Drawing.Point(0, 285);
             this.pnlSalesMenu.Name = "pnlSalesMenu";
-            this.pnlSalesMenu.Size = new System.Drawing.Size(150, 36);
+            this.pnlSalesMenu.Size = new System.Drawing.Size(247, 58);
             this.pnlSalesMenu.TabIndex = 7;
             // 
             // lblSalesTransaction
@@ -182,7 +182,7 @@
             this.lblSalesTransaction.AutoSize = true;
             this.lblSalesTransaction.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSalesTransaction.ForeColor = System.Drawing.Color.Navy;
-            this.lblSalesTransaction.Location = new System.Drawing.Point(23, 11);
+            this.lblSalesTransaction.Location = new System.Drawing.Point(61, 24);
             this.lblSalesTransaction.Name = "lblSalesTransaction";
             this.lblSalesTransaction.Size = new System.Drawing.Size(109, 13);
             this.lblSalesTransaction.TabIndex = 5;
@@ -191,9 +191,9 @@
             // pnlProductMenu
             // 
             this.pnlProductMenu.Controls.Add(this.lblProductManagement);
-            this.pnlProductMenu.Location = new System.Drawing.Point(0, 164);
+            this.pnlProductMenu.Location = new System.Drawing.Point(0, 198);
             this.pnlProductMenu.Name = "pnlProductMenu";
-            this.pnlProductMenu.Size = new System.Drawing.Size(150, 36);
+            this.pnlProductMenu.Size = new System.Drawing.Size(247, 58);
             this.pnlProductMenu.TabIndex = 6;
             // 
             // lblProductManagement
@@ -201,7 +201,7 @@
             this.lblProductManagement.AutoSize = true;
             this.lblProductManagement.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblProductManagement.ForeColor = System.Drawing.Color.Navy;
-            this.lblProductManagement.Location = new System.Drawing.Point(14, 13);
+            this.lblProductManagement.Location = new System.Drawing.Point(52, 22);
             this.lblProductManagement.Name = "lblProductManagement";
             this.lblProductManagement.Size = new System.Drawing.Size(127, 13);
             this.lblProductManagement.TabIndex = 4;
@@ -212,16 +212,16 @@
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
             this.pictureBox1.Location = new System.Drawing.Point(0, 0);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(150, 140);
+            this.pictureBox1.Size = new System.Drawing.Size(247, 158);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 3;
             this.pictureBox1.TabStop = false;
             // 
             // pnlMainContent
             // 
-            this.pnlMainContent.Location = new System.Drawing.Point(154, 35);
+            this.pnlMainContent.Location = new System.Drawing.Point(248, 35);
             this.pnlMainContent.Name = "pnlMainContent";
-            this.pnlMainContent.Size = new System.Drawing.Size(731, 448);
+            this.pnlMainContent.Size = new System.Drawing.Size(1099, 682);
             this.pnlMainContent.TabIndex = 17;
             this.pnlMainContent.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlMainContent_Paint);
             // 
@@ -229,7 +229,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(890, 481);
+            this.ClientSize = new System.Drawing.Size(1350, 729);
             this.Controls.Add(this.pnlMainContent);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
