@@ -30,7 +30,7 @@ namespace Sales___Inventory_Log_In
 
             btnSalesReport.Click += btnSalesReport_Click;
             btnInventoryReport.Click += btnInventoryReport_Click;
-            btnGenerateReport.Click += btnGenerateReport_Click;
+           
             btnPrintReport.Click += btnPrintReport_Click;
             btnCloseReport.Click += btnCloseReport_Click;
 
@@ -57,7 +57,7 @@ namespace Sales___Inventory_Log_In
         {
             btnSalesReport.Enabled = canEdit;
             btnInventoryReport.Enabled = canEdit;
-            btnGenerateReport.Enabled = canEdit;
+         
             btnPrintReport.Enabled = canEdit;
             dtpStartDate.Enabled = canEdit;
             dtpEndDate.Enabled = canEdit;

@@ -47,7 +47,6 @@
             this.panel5 = new System.Windows.Forms.Panel();
             this.btnCloseReport = new System.Windows.Forms.Button();
             this.btnPrintReport = new System.Windows.Forms.Button();
-            this.btnGenerateReport = new System.Windows.Forms.Button();
             this.dgvReportRecords = new System.Windows.Forms.DataGridView();
             this.label7 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
@@ -238,7 +237,6 @@
             this.panel5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
             this.panel5.Controls.Add(this.btnCloseReport);
             this.panel5.Controls.Add(this.btnPrintReport);
-            this.panel5.Controls.Add(this.btnGenerateReport);
             this.panel5.Controls.Add(this.dgvReportRecords);
             this.panel5.Controls.Add(this.label7);
             this.panel5.Location = new System.Drawing.Point(2, 276);
@@ -263,24 +261,12 @@
             this.btnPrintReport.BackColor = System.Drawing.Color.Navy;
             this.btnPrintReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPrintReport.ForeColor = System.Drawing.Color.White;
-            this.btnPrintReport.Location = new System.Drawing.Point(221, 312);
+            this.btnPrintReport.Location = new System.Drawing.Point(46, 312);
             this.btnPrintReport.Name = "btnPrintReport";
-            this.btnPrintReport.Size = new System.Drawing.Size(151, 43);
+            this.btnPrintReport.Size = new System.Drawing.Size(181, 43);
             this.btnPrintReport.TabIndex = 24;
             this.btnPrintReport.Text = "Print";
             this.btnPrintReport.UseVisualStyleBackColor = false;
-            // 
-            // btnGenerateReport
-            // 
-            this.btnGenerateReport.BackColor = System.Drawing.Color.Navy;
-            this.btnGenerateReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnGenerateReport.ForeColor = System.Drawing.Color.White;
-            this.btnGenerateReport.Location = new System.Drawing.Point(32, 312);
-            this.btnGenerateReport.Name = "btnGenerateReport";
-            this.btnGenerateReport.Size = new System.Drawing.Size(151, 43);
-            this.btnGenerateReport.TabIndex = 23;
-            this.btnGenerateReport.Text = "Generate";
-            this.btnGenerateReport.UseVisualStyleBackColor = false;
             // 
             // dgvReportRecords
             // 
@@ -352,6 +338,5 @@
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Button btnCloseReport;
         private System.Windows.Forms.Button btnPrintReport;
-        private System.Windows.Forms.Button btnGenerateReport;
     }
 }
