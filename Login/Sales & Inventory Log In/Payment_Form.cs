@@ -15,6 +15,11 @@ namespace Sales___Inventory_Log_In
         private decimal previouslyPaid;
         private readonly PrintDocument receiptDocument = new PrintDocument();
         private readonly bool canEdit;
+        private DataTable receiptItems = new DataTable();
+        private int receiptRowIndex;
+        private string lastMethod = string.Empty;
+        private decimal lastReceived;
+        private decimal lastChange;
 
         public Payment_Form() : this(true)
         {
@@ -66,6 +71,7 @@ namespace Sales___Inventory_Log_In
             dgvPaymentDetails.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvPaymentDetails.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
+            receiptDocument.BeginPrint += delegate { receiptRowIndex = 0; };
             receiptDocument.PrintPage += receiptDocument_PrintPage;
             printPreviewReceipt.Document = receiptDocument;
 
@@ -428,31 +434,143 @@ namespace Sales___Inventory_Log_In
                 return;
             }
 
+            try
+            {
+                LoadReceiptData();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to prepare the receipt.\n\n" + ex.Message,
+                    "Receipt Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             printPreviewReceipt.ShowDialog(this);
+        }
+
+        // Receipt data comes from the database (sale items + latest payment), not from the screen.
+        private void LoadReceiptData()
+        {
+            receiptItems = new DataTable();
+            lastMethod = string.Empty;
+            lastReceived = 0m;
+            lastChange = 0m;
+
+            using (SqlConnection con = database.GetConnection())
+            {
+                using (SqlDataAdapter adapter = new SqlDataAdapter(@"
+                    SELECT p.ProductName, si.Quantity, si.UnitPrice, si.Subtotal
+                    FROM SaleItems si
+                    INNER JOIN Products p ON p.ProductID = si.ProductID
+                    WHERE si.SaleID = @ID
+                    ORDER BY p.ProductName;", con))
+                {
+                    adapter.SelectCommand.Parameters.AddWithValue("@ID", saleId);
+                    adapter.Fill(receiptItems);
+                }
+
+                using (SqlCommand cmd = new SqlCommand(@"
+                    SELECT TOP 1 PaymentMethod, AmountReceived, ChangeAmount
+                    FROM Payments
+                    WHERE SaleID = @ID
+                    ORDER BY PaymentDate DESC;", con))
+                {
+                    cmd.Parameters.AddWithValue("@ID", saleId);
+                    con.Open();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            lastMethod = Convert.ToString(reader["PaymentMethod"]);
+                            lastReceived = Convert.ToDecimal(reader["AmountReceived"]);
+                            lastChange = Convert.ToDecimal(reader["ChangeAmount"]);
+                        }
+                    }
+                }
+            }
         }
 
         private void receiptDocument_PrintPage(object sender, PrintPageEventArgs e)
         {
-            float y = 40;
+            float left = e.MarginBounds.Left;
+            float y = e.MarginBounds.Top;
+
+            float colQty = left + 300;
+            float colPrice = left + 380;
+            float colSub = left + 500;
 
             using (Font heading = new Font("Arial", 16, FontStyle.Bold))
+            using (Font bold = new Font("Arial", 10, FontStyle.Bold))
             using (Font normal = new Font("Arial", 10))
+            using (StringFormat clip = new StringFormat())
             {
-                e.Graphics.DrawString("SALES AND INVENTORY SYSTEM", heading, Brushes.Black, 40, y);
-                y += 40;
-                e.Graphics.DrawString("PAYMENT RECEIPT", heading, Brushes.Black, 40, y);
-                y += 45;
-                e.Graphics.DrawString("Invoice: " + txtInvoiceNumber.Text, normal, Brushes.Black, 40, y);
-                y += 25;
-                e.Graphics.DrawString("Customer: " + txtCustomerName.Text, normal, Brushes.Black, 40, y);
-                y += 25;
-                e.Graphics.DrawString("Total Amount: ₱" + totalAmount.ToString("N2"), normal, Brushes.Black, 40, y);
-                y += 25;
-                e.Graphics.DrawString("Total Paid: ₱" + previouslyPaid.ToString("N2"), normal, Brushes.Black, 40, y);
-                y += 25;
-                e.Graphics.DrawString("Balance: ₱" + GetBalance().ToString("N2"), normal, Brushes.Black, 40, y);
-                y += 35;
-                e.Graphics.DrawString("Thank you for your purchase!", normal, Brushes.Black, 40, y);
+                clip.FormatFlags = StringFormatFlags.NoWrap;
+                clip.Trimming = StringTrimming.EllipsisCharacter;
+
+                if (receiptRowIndex == 0)
+                {
+                    e.Graphics.DrawString("SALES AND INVENTORY SYSTEM", heading, Brushes.Black, left, y);
+                    y += 32;
+                    e.Graphics.DrawString("OFFICIAL RECEIPT", bold, Brushes.Black, left, y);
+                    y += 30;
+                    e.Graphics.DrawString("Invoice: " + txtInvoiceNumber.Text, normal, Brushes.Black, left, y);
+                    y += 20;
+                    e.Graphics.DrawString("Customer: " + txtCustomerName.Text, normal, Brushes.Black, left, y);
+                    y += 20;
+                    e.Graphics.DrawString("Printed: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm"), normal, Brushes.Black, left, y);
+                    y += 30;
+
+                    e.Graphics.DrawString("Item", bold, Brushes.Black, left, y);
+                    e.Graphics.DrawString("Qty", bold, Brushes.Black, colQty, y);
+                    e.Graphics.DrawString("Price", bold, Brushes.Black, colPrice, y);
+                    e.Graphics.DrawString("Subtotal", bold, Brushes.Black, colSub, y);
+                    y += 22;
+                    e.Graphics.DrawLine(Pens.Black, left, y, e.MarginBounds.Right, y);
+                    y += 6;
+                }
+
+                while (receiptRowIndex < receiptItems.Rows.Count)
+                {
+                    if (y > e.MarginBounds.Bottom - 180)
+                    {
+                        e.HasMorePages = true;
+                        return;
+                    }
+
+                    DataRow row = receiptItems.Rows[receiptRowIndex];
+
+                    e.Graphics.DrawString(Convert.ToString(row["ProductName"]), normal, Brushes.Black,
+                        new RectangleF(left, y, 290, 18), clip);
+                    e.Graphics.DrawString(Convert.ToString(row["Quantity"]), normal, Brushes.Black, colQty, y);
+                    e.Graphics.DrawString(Convert.ToDecimal(row["UnitPrice"]).ToString("N2"), normal, Brushes.Black, colPrice, y);
+                    e.Graphics.DrawString(Convert.ToDecimal(row["Subtotal"]).ToString("N2"), normal, Brushes.Black, colSub, y);
+
+                    y += 20;
+                    receiptRowIndex++;
+                }
+
+                y += 4;
+                e.Graphics.DrawLine(Pens.Black, left, y, e.MarginBounds.Right, y);
+                y += 10;
+
+                e.Graphics.DrawString("Total Amount: P" + totalAmount.ToString("N2"), bold, Brushes.Black, left, y);
+                y += 22;
+                e.Graphics.DrawString("Total Paid: P" + previouslyPaid.ToString("N2"), normal, Brushes.Black, left, y);
+                y += 20;
+                e.Graphics.DrawString("Balance: P" + GetBalance().ToString("N2"), normal, Brushes.Black, left, y);
+                y += 20;
+
+                if (!string.IsNullOrEmpty(lastMethod))
+                {
+                    e.Graphics.DrawString("Last payment (" + lastMethod + "): received P" +
+                        lastReceived.ToString("N2") + ", change P" + lastChange.ToString("N2"),
+                        normal, Brushes.Black, left, y);
+                    y += 20;
+                }
+
+                y += 15;
+                e.Graphics.DrawString("Thank you for your purchase!", normal, Brushes.Black, left, y);
             }
 
             e.HasMorePages = false;

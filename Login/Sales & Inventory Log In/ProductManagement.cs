@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
@@ -110,12 +109,29 @@ namespace Sales___Inventory_Log_In
 
             try
             {
+                if (NameExists(txtProductName.Text.Trim(), 0))
+                {
+                    MessageBox.Show("A product with this name already exists.",
+                        "Duplicate Product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
                 using (SqlConnection con = database.GetConnection())
                 using (SqlCommand command = new SqlCommand(@"
+                    SET XACT_ABORT ON;
+                    BEGIN TRANSACTION;
+
                     INSERT INTO Products
                     (ProductName, Category, Price, StockQuantity, ReorderLevel, Status, IsActive)
                     VALUES
-                    (@Name, @Category, @Price, @Stock, @Reorder, @Status, 1);", con))
+                    (@Name, @Category, @Price, @Stock, @Reorder, @Status, 1);
+
+                    INSERT INTO InventoryLogs
+                    (ProductID, ProductName, [Action], QuantityChanged, PreviousStock, NewStock, Reason)
+                    VALUES
+                    (SCOPE_IDENTITY(), @Name, 'Initial Stock', @Stock, 0, @Stock, 'New product added');
+
+                    COMMIT TRANSACTION;", con))
                 {
                     AddParameters(command);
                     con.Open();
@@ -152,15 +168,25 @@ namespace Sales___Inventory_Log_In
 
             try
             {
+                if (NameExists(txtProductName.Text.Trim(), id))
+                {
+                    MessageBox.Show("Another product with this name already exists.",
+                        "Duplicate Product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
                 using (SqlConnection con = database.GetConnection())
                 using (SqlCommand command = new SqlCommand(@"
                     UPDATE Products
                     SET ProductName=@Name,
                         Category=@Category,
                         Price=@Price,
-                        StockQuantity=@Stock,
                         ReorderLevel=@Reorder,
-                        Status=@Status
+                        Status = CASE
+                            WHEN StockQuantity <= 0 THEN 'Out of Stock'
+                            WHEN StockQuantity <= @Reorder THEN 'Low Stock'
+                            ELSE 'Available'
+                        END
                     WHERE ProductID=@ID AND IsActive=1;", con))
                 {
                     AddParameters(command);
@@ -194,6 +220,22 @@ namespace Sales___Inventory_Log_In
             if (!int.TryParse(txtProductID.Text, out id))
             {
                 MessageBox.Show("Select a product to delete.");
+                return;
+            }
+
+            try
+            {
+                if (HasUnpaidSaleItems(id))
+                {
+                    MessageBox.Show(
+                        "This product is part of a sale that is still unpaid, so it cannot be removed yet.",
+                        "Cannot Delete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to verify product usage.\n\n" + ex.Message);
                 return;
             }
 
@@ -246,15 +288,22 @@ namespace Sales___Inventory_Log_In
                            StockQuantity, ReorderLevel, Status
                     FROM Products
                     WHERE IsActive=1
-                    AND (ProductName LIKE @Search OR Category LIKE @Search)
+                    AND (ProductName LIKE @Search OR Category LIKE @Search
+                         OR CAST(ProductID AS VARCHAR(20)) = @Exact)
                     ORDER BY ProductName;", con))
                 {
                     adapter.SelectCommand.Parameters.AddWithValue(
                         "@Search", "%" + txtSearchProduct.Text.Trim() + "%");
+                    adapter.SelectCommand.Parameters.AddWithValue(
+                        "@Exact", txtSearchProduct.Text.Trim());
 
                     DataTable table = new DataTable();
                     adapter.Fill(table);
                     dgvProducts.DataSource = table;
+
+                    if (table.Rows.Count == 0)
+                        MessageBox.Show("No matching products found.", "Search",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
             catch (Exception ex)
@@ -277,6 +326,7 @@ namespace Sales___Inventory_Log_In
             txtStockQuantity.Text = Convert.ToString(row.Cells["StockQuantity"].Value);
             txtReorderLevel.Text = Convert.ToString(row.Cells["ReorderLevel"].Value);
 
+            txtStockQuantity.ReadOnly = true;
             UpdateStatusPreview();
         }
 
@@ -372,7 +422,41 @@ namespace Sales___Inventory_Log_In
             cmbCategory.SelectedIndex = -1;
             cmbProductStatus.SelectedIndex = -1;
 
+            txtStockQuantity.ReadOnly = !canEdit;
             dgvProducts.ClearSelection();
+        }
+
+        private bool NameExists(string name, int excludeId)
+        {
+            using (SqlConnection con = database.GetConnection())
+            using (SqlCommand command = new SqlCommand(@"
+                SELECT COUNT(1)
+                FROM Products
+                WHERE IsActive = 1
+                AND ProductName = @Name
+                AND ProductID <> @ID;", con))
+            {
+                command.Parameters.AddWithValue("@Name", name);
+                command.Parameters.AddWithValue("@ID", excludeId);
+                con.Open();
+                return Convert.ToInt32(command.ExecuteScalar()) > 0;
+            }
+        }
+
+        private bool HasUnpaidSaleItems(int productId)
+        {
+            using (SqlConnection con = database.GetConnection())
+            using (SqlCommand command = new SqlCommand(@"
+                SELECT COUNT(1)
+                FROM SaleItems si
+                INNER JOIN Sales s ON s.SaleID = si.SaleID
+                WHERE si.ProductID = @ID
+                AND s.StockDeducted = 0;", con))
+            {
+                command.Parameters.AddWithValue("@ID", productId);
+                con.Open();
+                return Convert.ToInt32(command.ExecuteScalar()) > 0;
+            }
         }
 
         private void ProductManagement_Load(object sender, EventArgs e)

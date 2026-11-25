@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using System.Data.SqlClient;
 
 namespace Sales___Inventory_Log_In
@@ -7,6 +8,8 @@ namespace Sales___Inventory_Log_In
     {
         private readonly DatabaseConnection database = new DatabaseConnection();
 
+        // Passwords are stored as SHA-256 hashes in Users.[Password].
+        // @Password MUST be VarChar (not NVarChar) so the hash matches the one in the SQL script.
         public bool Login(string username, string password, string role)
         {
             using (SqlConnection connection = database.GetConnection())
@@ -14,13 +17,14 @@ namespace Sales___Inventory_Log_In
                 SELECT COUNT(1)
                 FROM Users
                 WHERE Username = @Username
-                  AND [Password] = @Password
+                  AND [Password] = CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', @Password), 2)
                   AND Role = @Role
                   AND (IsActive = 1 OR IsActive IS NULL);", connection))
             {
-                command.Parameters.AddWithValue("@Username", username.Trim());
-                command.Parameters.AddWithValue("@Password", password);
-                command.Parameters.AddWithValue("@Role", role);
+                command.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username.Trim();
+                command.Parameters.Add("@Password", SqlDbType.VarChar, 100).Value = password;
+                command.Parameters.Add("@Role", SqlDbType.VarChar, 20).Value = role;
+
                 connection.Open();
                 return Convert.ToInt32(command.ExecuteScalar()) > 0;
             }

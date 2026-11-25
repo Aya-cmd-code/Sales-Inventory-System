@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Windows.Forms;
 
 namespace Sales___Inventory_Log_In
@@ -44,27 +43,27 @@ namespace Sales___Inventory_Log_In
                 return;
             }
 
-            string correctPassword = "";
+            bool authenticated;
 
-            switch (role)
+            try
             {
-                case "Admin":
-                    correctPassword = "admin123";
-                    break;
-
-                case "Inventory":
-                    correctPassword = "inventory123";
-                    break;
-
-                case "Cashier":
-                    correctPassword = "cashier123";
-                    break;
+                authenticated = new AuthService().Login(username, password, role);
             }
-
-            if (password != correctPassword)
+            catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Incorrect password for the selected role.",
+                    "Unable to reach the database. Make sure SQL Server is running and SalesInventoryDB exists.\n\n" + ex.Message,
+                    "Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+                return;
+            }
+
+            if (!authenticated)
+            {
+                MessageBox.Show(
+                    "Invalid username, password, or role.",
                     "Login Failed",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error

@@ -300,6 +300,7 @@
             this.Controls.Add(this.panel1);
             this.Name = "Reports_Form";
             this.Text = "Reports_Form";
+           
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);

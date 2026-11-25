@@ -15,6 +15,8 @@ namespace Sales___Inventory_Log_In
         private readonly PrintDocument reportDocument = new PrintDocument();
         private int printRowIndex;
         private readonly bool canEdit;
+        private TextBox txtSearchReport;
+        private Button btnSearchReport;
 
         public Reports_Form() : this(true)
         {
@@ -30,7 +32,7 @@ namespace Sales___Inventory_Log_In
 
             btnSalesReport.Click += btnSalesReport_Click;
             btnInventoryReport.Click += btnInventoryReport_Click;
-           
+
             btnPrintReport.Click += btnPrintReport_Click;
             btnCloseReport.Click += btnCloseReport_Click;
 
@@ -50,6 +52,7 @@ namespace Sales___Inventory_Log_In
                 DataGridViewSelectionMode.FullRowSelect;
 
             SetReportPermissions();
+            AddSearchControls();
             LoadSalesReport();
         }
 
@@ -57,10 +60,60 @@ namespace Sales___Inventory_Log_In
         {
             btnSalesReport.Enabled = canEdit;
             btnInventoryReport.Enabled = canEdit;
-         
+
             btnPrintReport.Enabled = canEdit;
             dtpStartDate.Enabled = canEdit;
             dtpEndDate.Enabled = canEdit;
+        }
+
+        // Search box for the Sales report (invoice number or customer name).
+        private void AddSearchControls()
+        {
+            Label lbl = new Label();
+            lbl.AutoSize = true;
+            lbl.Text = "Search invoice / customer:";
+            lbl.Font = label2.Font;
+            lbl.ForeColor = label2.ForeColor;
+            lbl.Location = new Point(74, 108);
+
+            txtSearchReport = new TextBox();
+            txtSearchReport.Location = new Point(250, 105);
+            txtSearchReport.Width = 250;
+            txtSearchReport.Enabled = canEdit;
+            txtSearchReport.KeyDown += delegate (object s, KeyEventArgs ev)
+            {
+                if (ev.KeyCode == Keys.Enter)
+                {
+                    ev.SuppressKeyPress = true;
+                    btnSearchReport_Click(s, EventArgs.Empty);
+                }
+            };
+
+            btnSearchReport = new Button();
+            btnSearchReport.Text = "Search";
+            btnSearchReport.Location = new Point(510, 102);
+            btnSearchReport.Size = new Size(90, 28);
+            btnSearchReport.Enabled = canEdit;
+            btnSearchReport.Click += btnSearchReport_Click;
+
+            panel2.Controls.Add(lbl);
+            panel2.Controls.Add(txtSearchReport);
+            panel2.Controls.Add(btnSearchReport);
+        }
+
+        private void btnSearchReport_Click(object sender, EventArgs e)
+        {
+            if (!canEdit)
+            {
+                MessageBox.Show("You are not authorized to search reports.");
+                return;
+            }
+
+            if (!ValidateDates())
+                return;
+
+            reportType = "Sales";
+            LoadSalesReport();
         }
 
         private bool ValidateDates()
@@ -121,6 +174,10 @@ namespace Sales___Inventory_Log_In
         {
             try
             {
+                string searchText = txtSearchReport == null
+                    ? string.Empty
+                    : txtSearchReport.Text.Trim();
+
                 using (SqlConnection con = database.GetConnection())
                 using (SqlDataAdapter adapter = new SqlDataAdapter(@"
                     SELECT
@@ -133,6 +190,8 @@ namespace Sales___Inventory_Log_In
                     FROM Sales s
                     WHERE s.SaleDate >= @StartDate
                     AND s.SaleDate < @EndDate
+                    AND (@Search = '' OR s.InvoiceNumber LIKE @Pattern
+                         OR s.CustomerName LIKE @Pattern)
                     ORDER BY s.SaleDate DESC;", con))
                 {
                     adapter.SelectCommand.Parameters.AddWithValue(
@@ -141,30 +200,26 @@ namespace Sales___Inventory_Log_In
                     adapter.SelectCommand.Parameters.AddWithValue(
                         "@EndDate", dtpEndDate.Value.Date.AddDays(1));
 
+                    adapter.SelectCommand.Parameters.AddWithValue("@Search", searchText);
+                    adapter.SelectCommand.Parameters.AddWithValue("@Pattern", "%" + searchText + "%");
+
                     currentReport = new DataTable();
                     adapter.Fill(currentReport);
 
                     dgvReportRecords.DataSource = currentReport;
                 }
 
-                using (SqlConnection con = database.GetConnection())
-                using (SqlCommand command = new SqlCommand(@"
-                    SELECT ISNULL(SUM(TotalAmount), 0)
-                    FROM Sales
-                    WHERE SaleDate >= @StartDate
-                    AND SaleDate < @EndDate;", con))
-                {
-                    command.Parameters.AddWithValue(
-                        "@StartDate", dtpStartDate.Value.Date);
+                // Total comes from the rows shown, counting fully paid invoices only.
+                object paidTotal = currentReport.Compute("SUM(TotalAmount)", "PaymentStatus = 'Paid'");
+                decimal total = (paidTotal == null || paidTotal == DBNull.Value)
+                    ? 0m
+                    : Convert.ToDecimal(paidTotal);
 
-                    command.Parameters.AddWithValue(
-                        "@EndDate", dtpEndDate.Value.Date.AddDays(1));
+                lblTotalSalesAmount.Text = "₱" + total.ToString("N2");
 
-                    con.Open();
-
-                    lblTotalSalesAmount.Text = "₱" +
-                        Convert.ToDecimal(command.ExecuteScalar()).ToString("N2");
-                }
+                if (currentReport.Rows.Count == 0 && searchText.Length > 0)
+                    MessageBox.Show("No matching sales records found.", "Search",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 lblTotalProductsCount.Text = GetProductCount().ToString();
             }
