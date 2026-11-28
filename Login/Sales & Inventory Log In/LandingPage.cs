@@ -19,12 +19,12 @@ namespace Sales___Inventory_Log_In
             currentRole = role ?? string.Empty;
             lblWelcome.Text = "Welcome, " + currentRole;
 
-            lblProductManagement.Click += lblProductManagement_Click;
-            lblSalesTransaction.Click += lblSalesTransaction_Click;
-            lblPayment.Click += lblPayment_Click;
-            lblInventoryUpdate.Click += lblInventoryUpdate_Click;
-            lblReports.Click += lblReports_Click;
-            lblLogout.Click += lblLogout_Click;
+            lblProductManagement.Click += LblProductManagement_Click;
+            lblSalesTransaction.Click += LblSalesTransaction_Click;
+            lblPayment.Click += LblPayment_Click;
+            lblInventoryUpdate.Click += LblInventoryUpdate_Click;
+            lblReports.Click += LblReports_Click;
+            lblLogout.Click += LblLogout_Click;
 
             ApplyRolePermissions();
         }
@@ -87,7 +87,7 @@ namespace Sales___Inventory_Log_In
             return false;
         }
 
-        private void lblProductManagement_Click(object sender, EventArgs e)
+        private void LblProductManagement_Click(object sender, EventArgs e)
         {
             try
             {
@@ -99,7 +99,7 @@ namespace Sales___Inventory_Log_In
             }
         }
 
-        private void lblSalesTransaction_Click(object sender, EventArgs e)
+        private void LblSalesTransaction_Click(object sender, EventArgs e)
         {
             if (isOpeningForm)
                 return;
@@ -143,7 +143,7 @@ namespace Sales___Inventory_Log_In
             }
         }
 
-        private void lblPayment_Click(object sender, EventArgs e)
+        private void LblPayment_Click(object sender, EventArgs e)
         {
             try
             {
@@ -155,7 +155,7 @@ namespace Sales___Inventory_Log_In
             }
         }
 
-        private void lblInventoryUpdate_Click(object sender, EventArgs e)
+        private void LblInventoryUpdate_Click(object sender, EventArgs e)
         {
             try
             {
@@ -167,7 +167,7 @@ namespace Sales___Inventory_Log_In
             }
         }
 
-        private void lblReports_Click(object sender, EventArgs e)
+        private void LblReports_Click(object sender, EventArgs e)
         {
             try
             {
@@ -179,7 +179,7 @@ namespace Sales___Inventory_Log_In
             }
         }
 
-        private void lblLogout_Click(object sender, EventArgs e)
+        private void LblLogout_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("Are you sure you want to logout?",
                 "Confirm Logout", MessageBoxButtons.YesNo,
@@ -216,8 +216,13 @@ namespace Sales___Inventory_Log_In
             base.OnFormClosed(e);
         }
 
-        private void pnlMainContent_Paint(object sender, PaintEventArgs e)
+        private void PnlMainContent_Paint(object sender, PaintEventArgs e)
         {
+        }
+
+        private void LblSupplierManagement_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

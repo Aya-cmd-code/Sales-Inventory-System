@@ -92,6 +92,12 @@
     <Compile Include="SalesTransaction.Designer.cs">
       <DependentUpon>SalesTransaction.cs</DependentUpon>
     </Compile>
+    <Compile Include="SupplierManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SupplierManagement.Designer.cs">
+      <DependentUpon>SupplierManagement.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="InventoryUpdate.resx">
       <DependentUpon>InventoryUpdate.cs</DependentUpon>
     </EmbeddedResource>
@@ -121,6 +127,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SalesTransaction.resx">
       <DependentUpon>SalesTransaction.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SupplierManagement.resx">
+      <DependentUpon>SupplierManagement.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

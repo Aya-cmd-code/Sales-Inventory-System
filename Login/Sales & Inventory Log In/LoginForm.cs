@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Windows.Forms;
 
 namespace Sales___Inventory_Log_In
@@ -12,13 +13,12 @@ namespace Sales___Inventory_Log_In
             InitializeComponent();
 
             txtPassword.UseSystemPasswordChar = true;
-            txtPassword.PasswordChar = '*';
 
-            btnLogin.Click -= btnLogin_Click;
-            btnLogin.Click += btnLogin_Click;
+            btnLogin.Click -= BtnLogin_Click;
+            btnLogin.Click += BtnLogin_Click;
         }
 
-        private void btnLogin_Click(object sender, EventArgs e)
+        private void BtnLogin_Click(object sender, EventArgs e)
         {
             if (openingLandingPage)
                 return;
@@ -26,28 +26,27 @@ namespace Sales___Inventory_Log_In
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text;
 
-            string role = rbAdmin.Checked ? "Admin" :
-                          rbCashier.Checked ? "Cashier" :
-                          rbInventory.Checked ? "Inventory" : "";
-
             if (string.IsNullOrWhiteSpace(username) ||
-                string.IsNullOrWhiteSpace(password) ||
-                string.IsNullOrWhiteSpace(role))
+                string.IsNullOrWhiteSpace(password))
             {
                 MessageBox.Show(
-                    "Enter your username, password, and select your role.",
+                    "Please enter your username and password.",
                     "Missing Information",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning
                 );
+
                 return;
             }
 
-            bool authenticated;
+            string role = null;
+            bool authenticated = false;
 
             try
             {
-                authenticated = new AuthService().Login(username, password, role);
+                AuthService authService = new AuthService();
+
+                authenticated = authService.Login(username, password, out role);
             }
             catch (Exception ex)
             {
@@ -57,13 +56,14 @@ namespace Sales___Inventory_Log_In
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
                 );
+
                 return;
             }
 
             if (!authenticated)
             {
                 MessageBox.Show(
-                    "Invalid username, password, or role.",
+                    "Invalid username or password.",
                     "Login Failed",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
@@ -90,14 +90,13 @@ namespace Sales___Inventory_Log_In
                     txtUsername.Clear();
                     txtPassword.Clear();
 
-                    rbAdmin.Checked = false;
-                    rbCashier.Checked = false;
-                    rbInventory.Checked = false;
-
                     openingLandingPage = false;
 
                     if (!IsDisposed)
+                    {
                         Show();
+                        txtUsername.Focus();
+                    }
                 };
 
                 Hide();
