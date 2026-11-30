@@ -158,22 +158,22 @@
             // cmbUnit
             // 
             this.cmbUnit.FormattingEnabled = true;
-            this.cmbUnit.Location = new System.Drawing.Point(136, 558);
+            this.cmbUnit.Location = new System.Drawing.Point(139, 562);
             this.cmbUnit.Name = "cmbUnit";
             this.cmbUnit.Size = new System.Drawing.Size(295, 28);
             this.cmbUnit.TabIndex = 32;
             // 
             // txtMarkup
             // 
-            this.txtMarkup.Location = new System.Drawing.Point(136, 662);
+            this.txtMarkup.Location = new System.Drawing.Point(139, 616);
             this.txtMarkup.Multiline = true;
             this.txtMarkup.Name = "txtMarkup";
-            this.txtMarkup.Size = new System.Drawing.Size(295, 36);
+            this.txtMarkup.Size = new System.Drawing.Size(292, 36);
             this.txtMarkup.TabIndex = 30;
             // 
             // txtSupplierPrice
             // 
-            this.txtSupplierPrice.Location = new System.Drawing.Point(135, 602);
+            this.txtSupplierPrice.Location = new System.Drawing.Point(139, 186);
             this.txtSupplierPrice.Multiline = true;
             this.txtSupplierPrice.Name = "txtSupplierPrice";
             this.txtSupplierPrice.Size = new System.Drawing.Size(295, 38);
@@ -181,7 +181,7 @@
             // 
             // txtDescription
             // 
-            this.txtDescription.Location = new System.Drawing.Point(136, 491);
+            this.txtDescription.Location = new System.Drawing.Point(139, 491);
             this.txtDescription.Multiline = true;
             this.txtDescription.Name = "txtDescription";
             this.txtDescription.Size = new System.Drawing.Size(295, 61);
@@ -190,7 +190,7 @@
             // 
             // txtBrand
             // 
-            this.txtBrand.Location = new System.Drawing.Point(136, 439);
+            this.txtBrand.Location = new System.Drawing.Point(139, 439);
             this.txtBrand.Multiline = true;
             this.txtBrand.Name = "txtBrand";
             this.txtBrand.Size = new System.Drawing.Size(295, 42);
@@ -199,7 +199,7 @@
             // cmbSupplier
             // 
             this.cmbSupplier.FormattingEnabled = true;
-            this.cmbSupplier.Location = new System.Drawing.Point(136, 390);
+            this.cmbSupplier.Location = new System.Drawing.Point(139, 390);
             this.cmbSupplier.Name = "cmbSupplier";
             this.cmbSupplier.Size = new System.Drawing.Size(295, 28);
             this.cmbSupplier.TabIndex = 26;
@@ -208,7 +208,7 @@
             // 
             this.label17.AutoSize = true;
             this.label17.Font = new System.Drawing.Font("Arial Rounded MT Bold", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label17.Location = new System.Drawing.Point(5, 562);
+            this.label17.Location = new System.Drawing.Point(6, 566);
             this.label17.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(45, 18);
@@ -219,7 +219,7 @@
             // 
             this.label15.AutoSize = true;
             this.label15.Font = new System.Drawing.Font("Arial Rounded MT Bold", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label15.Location = new System.Drawing.Point(3, 666);
+            this.label15.Location = new System.Drawing.Point(3, 620);
             this.label15.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(72, 18);
@@ -230,7 +230,7 @@
             // 
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Arial Rounded MT Bold", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(3, 606);
+            this.label14.Location = new System.Drawing.Point(6, 190);
             this.label14.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(125, 18);
@@ -351,7 +351,7 @@
             // cmbProductStatus
             // 
             this.cmbProductStatus.FormattingEnabled = true;
-            this.cmbProductStatus.Location = new System.Drawing.Point(136, 343);
+            this.cmbProductStatus.Location = new System.Drawing.Point(139, 343);
             this.cmbProductStatus.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.cmbProductStatus.Name = "cmbProductStatus";
             this.cmbProductStatus.Size = new System.Drawing.Size(295, 28);
@@ -359,7 +359,7 @@
             // 
             // txtReorderLevel
             // 
-            this.txtReorderLevel.Location = new System.Drawing.Point(137, 288);
+            this.txtReorderLevel.Location = new System.Drawing.Point(136, 299);
             this.txtReorderLevel.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtReorderLevel.Multiline = true;
             this.txtReorderLevel.Name = "txtReorderLevel";
@@ -377,7 +377,7 @@
             // 
             // txtPrice
             // 
-            this.txtPrice.Location = new System.Drawing.Point(137, 177);
+            this.txtPrice.Location = new System.Drawing.Point(136, 662);
             this.txtPrice.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtPrice.Multiline = true;
             this.txtPrice.Name = "txtPrice";
@@ -439,7 +439,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Arial Rounded MT Bold", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(5, 181);
+            this.label5.Location = new System.Drawing.Point(6, 666);
             this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(55, 18);
@@ -537,7 +537,6 @@
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "ProductManagement";
             this.Text = "ProductManagement";
-            this.Load += new System.EventHandler(this.ProductManagement_Load_1);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
@@ -593,3 +592,4 @@
         private System.Windows.Forms.Label label4;
     }
 }
+

@@ -26,8 +26,6 @@ namespace Sales___Inventory_Log_In
             panel2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             pnlMainContent.Anchor = AnchorStyles.Top | AnchorStyles.Bottom
                                   | AnchorStyles.Left | AnchorStyles.Right;
-            panel2.Resize += delegate { ArrangeMenu(); };
-
             // NOTE: lblSupplierManagement.Click is already wired in LandingPage.Designer.cs,
             // so do NOT add it here again (it would open the form twice).
             lblProductManagement.Click += LblProductManagement_Click;
@@ -92,49 +90,6 @@ namespace Sales___Inventory_Log_In
             lblReports.Visible = true;
             lblLogout.Visible = true;
 
-            ArrangeMenu();
-        }
-
-        // Spreads the menu items down the left panel to fit its current height,
-        // and keeps "Log out" at the bottom.
-        private void ArrangeMenu()
-        {
-            Label[] order =
-            {
-                lblProductManagement,
-                lblSupplierManagement,
-                lblSalesTransaction,
-                lblPayment,
-                lblInventoryUpdate,
-                lblReports
-            };
-
-            List<Label> visible = new List<Label>();
-
-            foreach (Label item in order)
-            {
-                if (item.Visible)
-                    visible.Add(item);
-            }
-
-            int top = 262;
-            int bottomReserve = 80;
-            int available = panel2.ClientSize.Height - top - bottomReserve;
-
-            int spacing = 96;
-            if (visible.Count > 0)
-                spacing = Math.Max(48, Math.Min(96, available / visible.Count));
-
-            for (int i = 0; i < visible.Count; i++)
-            {
-                Label item = visible[i];
-                int x = (panel2.ClientSize.Width - item.Width) / 2;
-                item.Location = new Point(Math.Max(0, x), top + (i * spacing));
-            }
-
-            lblLogout.Location = new Point(
-                Math.Max(0, (panel2.ClientSize.Width - lblLogout.Width) / 2),
-                Math.Max(top, panel2.ClientSize.Height - 50));
         }
 
         private void OpenForm(Form childForm)
@@ -336,3 +291,4 @@ namespace Sales___Inventory_Log_In
         }
     }
 }
+

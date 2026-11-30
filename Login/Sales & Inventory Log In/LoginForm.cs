@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Windows.Forms;
 
 namespace Sales___Inventory_Log_In
@@ -122,3 +121,4 @@ namespace Sales___Inventory_Log_In
         }
     }
 }
+
