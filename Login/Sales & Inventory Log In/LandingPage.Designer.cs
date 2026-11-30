@@ -20,7 +20,7 @@
             base.Dispose(disposing);
         }
 
-                #region Windows Form Designer generated code
+        #region Windows Form Designer generated code
 
         /// <summary>
         /// Required method for Designer support - do not modify
@@ -32,6 +32,7 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.lblWelcome = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.lblSupplierManagement = new System.Windows.Forms.Label();
             this.lblLogout = new System.Windows.Forms.Label();
             this.lblReports = new System.Windows.Forms.Label();
             this.lblInventoryUpdate = new System.Windows.Forms.Label();
@@ -40,7 +41,6 @@
             this.lblProductManagement = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pnlMainContent = new System.Windows.Forms.Panel();
-            this.lblSupplierManagement = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -83,6 +83,20 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(370, 1132);
             this.panel2.TabIndex = 16;
+            // 
+            // lblSupplierManagement
+            // 
+            this.lblSupplierManagement.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lblSupplierManagement.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSupplierManagement.ForeColor = System.Drawing.Color.White;
+            this.lblSupplierManagement.Location = new System.Drawing.Point(69, 538);
+            this.lblSupplierManagement.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSupplierManagement.Name = "lblSupplierManagement";
+            this.lblSupplierManagement.Size = new System.Drawing.Size(232, 43);
+            this.lblSupplierManagement.TabIndex = 9;
+            this.lblSupplierManagement.Text = "Supplier Management";
+            this.lblSupplierManagement.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblSupplierManagement.Click += new System.EventHandler(this.LblSupplierManagement_Click);
             // 
             // lblLogout
             // 
@@ -181,32 +195,18 @@
             // 
             // pnlMainContent
             // 
-            this.pnlMainContent.Location = new System.Drawing.Point(372, 64);
+            this.pnlMainContent.Location = new System.Drawing.Point(374, 56);
             this.pnlMainContent.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.pnlMainContent.Name = "pnlMainContent";
-            this.pnlMainContent.Size = new System.Drawing.Size(1648, 1039);
+            this.pnlMainContent.Size = new System.Drawing.Size(1521, 961);
             this.pnlMainContent.TabIndex = 17;
             this.pnlMainContent.Paint += new System.Windows.Forms.PaintEventHandler(this.PnlMainContent_Paint);
-            // 
-            // lblSupplierManagement
-            // 
-            this.lblSupplierManagement.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblSupplierManagement.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSupplierManagement.ForeColor = System.Drawing.Color.White;
-            this.lblSupplierManagement.Location = new System.Drawing.Point(69, 538);
-            this.lblSupplierManagement.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblSupplierManagement.Name = "lblSupplierManagement";
-            this.lblSupplierManagement.Size = new System.Drawing.Size(232, 43);
-            this.lblSupplierManagement.TabIndex = 9;
-            this.lblSupplierManagement.Text = "Supplier Management";
-            this.lblSupplierManagement.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lblSupplierManagement.Click += new System.EventHandler(this.LblSupplierManagement_Click);
             // 
             // LandingPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1924, 1050);
+            this.ClientSize = new System.Drawing.Size(1898, 1024);
             this.Controls.Add(this.pnlMainContent);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);

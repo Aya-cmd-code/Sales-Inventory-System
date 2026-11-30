@@ -48,6 +48,7 @@
   <ItemGroup>
     <Compile Include="AuthService.cs" />
     <Compile Include="DatabaseConnection.cs" />
+    <Compile Include="GridStyle.cs" />
     <Compile Include="InventoryUpdate.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -92,6 +93,7 @@
     <Compile Include="SalesTransaction.Designer.cs">
       <DependentUpon>SalesTransaction.cs</DependentUpon>
     </Compile>
+    <Compile Include="Session.cs" />
     <Compile Include="SupplierManagement.cs">
       <SubType>Form</SubType>
     </Compile>

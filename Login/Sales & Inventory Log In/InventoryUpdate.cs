@@ -22,33 +22,73 @@ namespace Sales___Inventory_Log_In
             txtCurrentStock.ReadOnly = true;
 
             cmbProduct.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbSupplier.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbAction.DropDownStyle = ComboBoxStyle.DropDownList;
 
+            // Only receiving stock is allowed. Removing / setting stock was taken out.
             cmbAction.Items.Clear();
-            cmbAction.Items.AddRange(new object[]
-            {
-                "Add Stock",
-                "Remove Stock",
-                "Set Stock"
-            });
+            cmbAction.Items.Add("Receive Stock");
+            cmbAction.SelectedIndex = 0;
+            cmbAction.Enabled = false;
 
             nudQuantity.Minimum = 1;
             nudQuantity.Maximum = 1000000;
+
+            dgvInventoryLogs.ReadOnly = true;
+            dgvInventoryLogs.AllowUserToAddRows = false;
+            dgvInventoryLogs.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvInventoryLogs.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+
+            dgvLowStock.ReadOnly = true;
+            dgvLowStock.AllowUserToAddRows = false;
+            dgvLowStock.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvLowStock.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            GridStyle.ApplyStatusColors(dgvLowStock);
 
             cmbProduct.SelectedIndexChanged += cmbProduct_SelectedIndexChanged;
             btnUpdateStock.Click += btnUpdateStock_Click;
 
             SetInventoryPermissions();
+            LoadSuppliers();
             LoadProducts();
             LoadInventoryLogs();
+            LoadLowStock();
         }
 
         private void SetInventoryPermissions()
         {
             btnUpdateStock.Enabled = canEdit;
-            cmbAction.Enabled = canEdit;
             nudQuantity.Enabled = canEdit;
+            cmbSupplier.Enabled = canEdit;
             txtReason.ReadOnly = !canEdit;
+        }
+
+        private void LoadSuppliers()
+        {
+            try
+            {
+                using (SqlConnection con = database.GetConnection())
+                using (SqlDataAdapter adapter = new SqlDataAdapter(@"
+                    SELECT SupplierID, SupplierName
+                    FROM Suppliers
+                    WHERE IsActive = 1
+                    ORDER BY SupplierName;", con))
+                {
+                    DataTable table = new DataTable();
+                    adapter.Fill(table);
+
+                    cmbSupplier.DataSource = null;
+                    cmbSupplier.DisplayMember = "SupplierName";
+                    cmbSupplier.ValueMember = "SupplierID";
+                    cmbSupplier.DataSource = table;
+                    cmbSupplier.SelectedIndex = -1;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to load suppliers.\n\n" + ex.Message,
+                    "Inventory Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void LoadProducts()
@@ -57,17 +97,24 @@ namespace Sales___Inventory_Log_In
             {
                 using (SqlConnection con = database.GetConnection())
                 using (SqlDataAdapter adapter = new SqlDataAdapter(@"
-                    SELECT ProductID, ProductName, StockQuantity
+                    SELECT ProductID,
+                           ProductName
+                             + CASE WHEN Brand IS NULL OR Brand = '' THEN '' ELSE ' - ' + Brand END
+                             + CASE WHEN Unit IS NULL OR Unit = '' THEN '' ELSE ' (' + Unit + ')' END
+                             AS DisplayName,
+                           StockQuantity,
+                           SupplierID
                     FROM Products
                     WHERE IsActive = 1
-                    ORDER BY ProductName;", con))
+                    ORDER BY ProductName, Brand;", con))
                 {
                     DataTable table = new DataTable();
                     adapter.Fill(table);
 
-                    cmbProduct.DataSource = table;
-                    cmbProduct.DisplayMember = "ProductName";
+                    cmbProduct.DataSource = null;
+                    cmbProduct.DisplayMember = "DisplayName";
                     cmbProduct.ValueMember = "ProductID";
+                    cmbProduct.DataSource = table;
                     cmbProduct.SelectedIndex = -1;
 
                     txtCurrentStock.Clear();
@@ -84,9 +131,17 @@ namespace Sales___Inventory_Log_In
         {
             DataRowView selected = cmbProduct.SelectedItem as DataRowView;
 
-            txtCurrentStock.Text = selected == null
-                ? string.Empty
-                : Convert.ToString(selected["StockQuantity"]);
+            if (selected == null)
+            {
+                txtCurrentStock.Clear();
+                return;
+            }
+
+            txtCurrentStock.Text = Convert.ToString(selected["StockQuantity"]);
+
+            // Suggest the product's usual supplier (the staff can still change it)
+            if (selected["SupplierID"] != DBNull.Value)
+                cmbSupplier.SelectedValue = Convert.ToInt32(selected["SupplierID"]);
         }
 
         private void LoadInventoryLogs()
@@ -96,32 +151,59 @@ namespace Sales___Inventory_Log_In
                 using (SqlConnection con = database.GetConnection())
                 using (SqlDataAdapter adapter = new SqlDataAdapter(@"
                     SELECT TOP 200
-                        LogID,
-                        ProductName,
-                        [Action],
-                        QuantityChanged,
-                        PreviousStock,
-                        NewStock,
-                        Reason,
-                        UpdateDate
-                    FROM InventoryLogs
-                    ORDER BY UpdateDate DESC, LogID DESC;", con))
+                        l.LogID,
+                        l.ProductName,
+                        l.[Action],
+                        l.QuantityChanged,
+                        l.PreviousStock,
+                        l.NewStock,
+                        s.SupplierName,
+                        l.UpdatedBy,
+                        l.Reason,
+                        l.UpdateDate
+                    FROM InventoryLogs l
+                    LEFT JOIN Suppliers s ON s.SupplierID = l.SupplierID
+                    ORDER BY l.UpdateDate DESC, l.LogID DESC;", con))
                 {
                     DataTable table = new DataTable();
                     adapter.Fill(table);
-
                     dgvInventoryLogs.DataSource = table;
-                    dgvInventoryLogs.ReadOnly = true;
-                    dgvInventoryLogs.AllowUserToAddRows = false;
-                    dgvInventoryLogs.AutoSizeColumnsMode =
-                        DataGridViewAutoSizeColumnsMode.Fill;
-                    dgvInventoryLogs.SelectionMode =
-                        DataGridViewSelectionMode.FullRowSelect;
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Unable to load inventory logs.\n\n" + ex.Message,
+                    "Inventory Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // Automatically lists products that are low or out of stock, with the supplier to order from.
+        private void LoadLowStock()
+        {
+            try
+            {
+                using (SqlConnection con = database.GetConnection())
+                using (SqlDataAdapter adapter = new SqlDataAdapter(@"
+                    SELECT p.ProductName, p.Brand, p.Unit, p.StockQuantity,
+                           p.ReorderLevel, s.SupplierName, s.ContactNumber, p.Status
+                    FROM Products p
+                    LEFT JOIN Suppliers s ON s.SupplierID = p.SupplierID
+                    WHERE p.IsActive = 1
+                      AND p.StockQuantity <= p.ReorderLevel
+                    ORDER BY p.StockQuantity, p.ProductName;", con))
+                {
+                    DataTable table = new DataTable();
+                    adapter.Fill(table);
+                    dgvLowStock.DataSource = table;
+
+                    label9.Text = table.Rows.Count > 0
+                        ? "Low Stock List - order from supplier (" + table.Rows.Count + ")"
+                        : "Low Stock List (none)";
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to load the low stock list.\n\n" + ex.Message,
                     "Inventory Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -142,46 +224,20 @@ namespace Sales___Inventory_Log_In
                 return;
             }
 
-            if (cmbAction.SelectedIndex < 0)
+            if (cmbSupplier.SelectedIndex < 0)
             {
-                MessageBox.Show("Select an inventory action.");
-                return;
-            }
-
-            if (string.IsNullOrWhiteSpace(txtReason.Text))
-            {
-                MessageBox.Show("Enter a reason for this stock update.");
-                txtReason.Focus();
+                MessageBox.Show("Select the supplier this stock came from.");
+                cmbSupplier.Focus();
                 return;
             }
 
             int productId = Convert.ToInt32(selected["ProductID"]);
-            int currentStock = Convert.ToInt32(selected["StockQuantity"]);
+            int supplierId = Convert.ToInt32(cmbSupplier.SelectedValue);
             int quantity = Convert.ToInt32(nudQuantity.Value);
-            int newStock;
 
-            string action = cmbAction.Text;
-
-            try
-            {
-                if (action == "Add Stock")
-                    newStock = checked(currentStock + quantity);
-                else if (action == "Remove Stock")
-                    newStock = currentStock - quantity;
-                else
-                    newStock = quantity;
-            }
-            catch (OverflowException)
-            {
-                MessageBox.Show("The stock quantity is too large.");
-                return;
-            }
-
-            if (newStock < 0)
-            {
-                MessageBox.Show("You cannot remove more stock than is currently available.");
-                return;
-            }
+            string reason = string.IsNullOrWhiteSpace(txtReason.Text)
+                ? "Stock received from " + cmbSupplier.Text
+                : txtReason.Text.Trim();
 
             try
             {
@@ -193,16 +249,33 @@ namespace Sales___Inventory_Log_In
                     {
                         try
                         {
+                            int currentStock;
+
+                            using (SqlCommand command = new SqlCommand(@"
+                                SELECT StockQuantity
+                                FROM Products WITH (UPDLOCK, HOLDLOCK)
+                                WHERE ProductID = @ID AND IsActive = 1;", con, transaction))
+                            {
+                                command.Parameters.AddWithValue("@ID", productId);
+                                object result = command.ExecuteScalar();
+
+                                if (result == null || result == DBNull.Value)
+                                    throw new Exception("The selected product could not be found.");
+
+                                currentStock = Convert.ToInt32(result);
+                            }
+
+                            int newStock = checked(currentStock + quantity);
+
                             using (SqlCommand command = new SqlCommand(@"
                                 UPDATE Products
                                 SET StockQuantity = @Stock,
                                     Status = CASE
-                                        WHEN @Stock = 0 THEN 'Out of Stock'
+                                        WHEN @Stock <= 0 THEN 'Out of Stock'
                                         WHEN @Stock <= ReorderLevel THEN 'Low Stock'
                                         ELSE 'Available'
                                     END
-                                WHERE ProductID = @ID
-                                AND IsActive = 1;", con, transaction))
+                                WHERE ProductID = @ID AND IsActive = 1;", con, transaction))
                             {
                                 command.Parameters.AddWithValue("@Stock", newStock);
                                 command.Parameters.AddWithValue("@ID", productId);
@@ -211,36 +284,22 @@ namespace Sales___Inventory_Log_In
                                     throw new Exception("The selected product could not be updated.");
                             }
 
-                            int loggedQuantity = Math.Abs(newStock - currentStock);
-
                             using (SqlCommand command = new SqlCommand(@"
                                 INSERT INTO InventoryLogs
-                                (
-                                    ProductID,
-                                    ProductName,
-                                    [Action],
-                                    QuantityChanged,
-                                    PreviousStock,
-                                    NewStock,
-                                    Reason
-                                )
-                                SELECT
-                                    ProductID,
-                                    ProductName,
-                                    @Action,
-                                    @Quantity,
-                                    @PreviousStock,
-                                    @NewStock,
-                                    @Reason
+                                (ProductID, ProductName, [Action], QuantityChanged,
+                                 PreviousStock, NewStock, Reason, SupplierID, UpdatedBy)
+                                SELECT ProductID, ProductName, 'Receive Stock', @Quantity,
+                                       @PreviousStock, @NewStock, @Reason, @SupplierID, @UpdatedBy
                                 FROM Products
                                 WHERE ProductID = @ID;", con, transaction))
                             {
                                 command.Parameters.AddWithValue("@ID", productId);
-                                command.Parameters.AddWithValue("@Action", action);
-                                command.Parameters.AddWithValue("@Quantity", loggedQuantity);
+                                command.Parameters.AddWithValue("@Quantity", quantity);
                                 command.Parameters.AddWithValue("@PreviousStock", currentStock);
                                 command.Parameters.AddWithValue("@NewStock", newStock);
-                                command.Parameters.AddWithValue("@Reason", txtReason.Text.Trim());
+                                command.Parameters.AddWithValue("@Reason", reason);
+                                command.Parameters.AddWithValue("@SupplierID", supplierId);
+                                command.Parameters.AddWithValue("@UpdatedBy", Session.DisplayName ?? string.Empty);
 
                                 command.ExecuteNonQuery();
                             }
@@ -262,12 +321,18 @@ namespace Sales___Inventory_Log_In
                     }
                 }
 
-                MessageBox.Show("Inventory updated successfully.",
+                MessageBox.Show("Stock received and recorded successfully.",
                     "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 txtReason.Clear();
+                nudQuantity.Value = 1;
                 LoadProducts();
                 LoadInventoryLogs();
+                LoadLowStock();
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("The stock quantity is too large.");
             }
             catch (Exception ex)
             {
