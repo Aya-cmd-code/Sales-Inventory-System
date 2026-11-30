@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
@@ -26,7 +25,14 @@ namespace Sales___Inventory_Log_In
 
             txtInvoiceNumber.ReadOnly = true;
             txtInvoiceNumber.Text = CreateInvoiceNumber();
+
+            // The cashier is the logged-in user (shown, not editable)
+            txtCashier.ReadOnly = true;
+            txtCashier.Text = Session.DisplayName ?? string.Empty;
+
             dtpTransactionDate.Value = DateTime.Now;
+
+            cmbProduct.DropDownStyle = ComboBoxStyle.DropDownList;
 
             nudQuantity.Minimum = 1;
             nudQuantity.Maximum = 9999;
@@ -65,7 +71,6 @@ namespace Sales___Inventory_Log_In
             btnClearCart.Enabled = canEdit;
             btnProceedToPayment.Enabled = canEdit;
 
-            txtCustomerName.ReadOnly = !canEdit;
             cmbProduct.Enabled = canEdit;
             nudQuantity.Enabled = canEdit;
             dtpTransactionDate.Enabled = canEdit;
@@ -83,16 +88,21 @@ namespace Sales___Inventory_Log_In
             {
                 using (SqlConnection con = database.GetConnection())
                 using (SqlDataAdapter adapter = new SqlDataAdapter(@"
-                    SELECT ProductID, ProductName, Price, StockQuantity
+                    SELECT ProductID,
+                           ProductName
+                             + CASE WHEN Brand IS NULL OR Brand = '' THEN '' ELSE ' - ' + Brand END
+                             + CASE WHEN Unit IS NULL OR Unit = '' THEN '' ELSE ' (' + Unit + ')' END
+                             AS DisplayName,
+                           Price, StockQuantity
                     FROM Products
                     WHERE IsActive = 1 AND StockQuantity > 0
-                    ORDER BY ProductName;", con))
+                    ORDER BY ProductName, Brand;", con))
                 {
                     DataTable table = new DataTable();
                     adapter.Fill(table);
 
                     cmbProduct.DataSource = null;
-                    cmbProduct.DisplayMember = "ProductName";
+                    cmbProduct.DisplayMember = "DisplayName";
                     cmbProduct.ValueMember = "ProductID";
                     cmbProduct.DataSource = table;
                     cmbProduct.SelectedIndex = -1;
@@ -124,19 +134,12 @@ namespace Sales___Inventory_Log_In
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(txtCustomerName.Text))
-            {
-                MessageBox.Show("Enter the customer name first.");
-                txtCustomerName.Focus();
-                return;
-            }
-
             DataRowView selected = cmbProduct.SelectedItem as DataRowView;
             if (selected == null)
                 return;
 
             int productId = Convert.ToInt32(selected["ProductID"]);
-            string productName = Convert.ToString(selected["ProductName"]);
+            string productName = Convert.ToString(selected["DisplayName"]);
             decimal price = Convert.ToDecimal(selected["Price"]);
             int stock = Convert.ToInt32(selected["StockQuantity"]);
             int quantity = Convert.ToInt32(nudQuantity.Value);
@@ -262,94 +265,94 @@ namespace Sales___Inventory_Log_In
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(txtCustomerName.Text))
-            {
-                MessageBox.Show("Enter the customer name.");
-                txtCustomerName.Focus();
-                return;
-            }
-
             int saleId = 0;
 
-            using (SqlConnection con = database.GetConnection())
+            try
             {
-                con.Open();
-
-                using (SqlTransaction transaction = con.BeginTransaction())
+                using (SqlConnection con = database.GetConnection())
                 {
-                    try
-                    {
-                        using (SqlCommand command = new SqlCommand(@"
-                            INSERT INTO Sales
-                            (InvoiceNumber, CustomerName, SaleDate, TotalAmount, PaymentStatus, StockDeducted)
-                            VALUES
-                            (@Invoice, @Customer, @SaleDate, @Total, 'Pending', 0);
+                    con.Open();
 
-                            SELECT CAST(SCOPE_IDENTITY() AS INT);",
-                            con, transaction))
-                        {
-                            command.Parameters.Add("@Invoice", SqlDbType.VarChar, 30)
-                                .Value = txtInvoiceNumber.Text;
-
-                            command.Parameters.Add("@Customer", SqlDbType.NVarChar, 150)
-                                .Value = txtCustomerName.Text.Trim();
-
-                            command.Parameters.Add("@SaleDate", SqlDbType.DateTime)
-                                .Value = dtpTransactionDate.Value;
-
-                            command.Parameters.Add("@Total", SqlDbType.Decimal)
-                                .Value = GetTotal();
-
-                            command.Parameters["@Total"].Precision = 18;
-                            command.Parameters["@Total"].Scale = 2;
-
-                            saleId = Convert.ToInt32(command.ExecuteScalar());
-                        }
-
-                        foreach (DataRow row in cart.Rows)
-                        {
-                            using (SqlCommand command = new SqlCommand(@"
-                                INSERT INTO SaleItems
-                                (SaleID, ProductID, Quantity, UnitPrice, Subtotal)
-                                VALUES
-                                (@SaleID, @ProductID, @Quantity, @Price, @Subtotal);",
-                                con, transaction))
-                            {
-                                command.Parameters.AddWithValue("@SaleID", saleId);
-                                command.Parameters.AddWithValue(
-                                    "@ProductID", Convert.ToInt32(row["ProductID"]));
-                                command.Parameters.AddWithValue(
-                                    "@Quantity", Convert.ToInt32(row["Quantity"]));
-                                command.Parameters.AddWithValue(
-                                    "@Price", Convert.ToDecimal(row["Price"]));
-                                command.Parameters.AddWithValue(
-                                    "@Subtotal", Convert.ToDecimal(row["Subtotal"]));
-
-                                command.ExecuteNonQuery();
-                            }
-                        }
-
-                        transaction.Commit();
-                    }
-                    catch (Exception ex)
+                    using (SqlTransaction transaction = con.BeginTransaction())
                     {
                         try
                         {
-                            transaction.Rollback();
+                            using (SqlCommand command = new SqlCommand(@"
+                                INSERT INTO Sales
+                                (InvoiceNumber, SaleDate, TotalAmount, PaymentStatus, StockDeducted, CashierName)
+                                VALUES
+                                (@Invoice, @SaleDate, @Total, 'Pending', 0, @Cashier);
+
+                                SELECT CAST(SCOPE_IDENTITY() AS INT);",
+                                con, transaction))
+                            {
+                                command.Parameters.Add("@Invoice", SqlDbType.VarChar, 30)
+                                    .Value = txtInvoiceNumber.Text;
+
+                                command.Parameters.Add("@SaleDate", SqlDbType.DateTime)
+                                    .Value = dtpTransactionDate.Value;
+
+                                command.Parameters.Add("@Total", SqlDbType.Decimal)
+                                    .Value = GetTotal();
+
+                                command.Parameters["@Total"].Precision = 18;
+                                command.Parameters["@Total"].Scale = 2;
+
+                                command.Parameters.Add("@Cashier", SqlDbType.NVarChar, 100)
+                                    .Value = Session.DisplayName ?? string.Empty;
+
+                                saleId = Convert.ToInt32(command.ExecuteScalar());
+                            }
+
+                            foreach (DataRow row in cart.Rows)
+                            {
+                                using (SqlCommand command = new SqlCommand(@"
+                                    INSERT INTO SaleItems
+                                    (SaleID, ProductID, Quantity, UnitPrice, Subtotal)
+                                    VALUES
+                                    (@SaleID, @ProductID, @Quantity, @Price, @Subtotal);",
+                                    con, transaction))
+                                {
+                                    command.Parameters.AddWithValue("@SaleID", saleId);
+                                    command.Parameters.AddWithValue(
+                                        "@ProductID", Convert.ToInt32(row["ProductID"]));
+                                    command.Parameters.AddWithValue(
+                                        "@Quantity", Convert.ToInt32(row["Quantity"]));
+                                    command.Parameters.AddWithValue(
+                                        "@Price", Convert.ToDecimal(row["Price"]));
+                                    command.Parameters.AddWithValue(
+                                        "@Subtotal", Convert.ToDecimal(row["Subtotal"]));
+
+                                    command.ExecuteNonQuery();
+                                }
+                            }
+
+                            transaction.Commit();
                         }
                         catch
                         {
+                            try
+                            {
+                                transaction.Rollback();
+                            }
+                            catch
+                            {
+                            }
+
+                            throw;
                         }
-
-                        MessageBox.Show(
-                            "Unable to save this sale. No sale items were committed.\n\n" + ex.Message,
-                            "Sales Error",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Error);
-
-                        return;
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to save this sale. No sale items were committed.\n\n" + ex.Message,
+                    "Sales Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                return;
             }
 
             paymentRequested = true;
@@ -363,7 +366,16 @@ namespace Sales___Inventory_Log_In
             PaymentRequested?.Invoke(saleId);
         }
 
+        // ---- handlers referenced by SalesTransaction.Designer.cs (keep them) ----
         private void SalesTransaction_Load(object sender, EventArgs e)
+        {
+        }
+
+        private void panel4_Paint(object sender, PaintEventArgs e)
+        {
+        }
+
+        private void label2_Click(object sender, EventArgs e)
         {
         }
     }

@@ -6,7 +6,7 @@ namespace Sales___Inventory_Log_In
     public class DatabaseConnection
     {
         private readonly string connectionString =
-            @"Data Source=.\SQLEXPRESS;Initial Catalog=SalesInventoryDB;Integrated Security=True;TrustServerCertificate=True;";
+     @"Data Source=DESKTOP-EDCC969\SQLEXPRESS01;Initial Catalog=SalesInventoryDB;Integrated Security=True;TrustServerCertificate=True;";
 
         public SqlConnection GetConnection()
         {
