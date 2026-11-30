@@ -184,20 +184,34 @@ namespace Sales___Inventory_Log_In
             {
                 using (SqlConnection con = database.GetConnection())
                 using (SqlDataAdapter adapter = new SqlDataAdapter(@"
-                    SELECT p.ProductName, p.Brand, p.Unit, p.StockQuantity,
-                           p.ReorderLevel, s.SupplierName, s.ContactNumber, p.Status
+                    SELECT
+                        p.ProductName AS [Product Name],
+                        CASE
+                            WHEN p.StockQuantity <= 0 THEN 'Out of Stock'
+                            ELSE 'Low Stock'
+                        END AS [Status]
                     FROM Products p
-                    LEFT JOIN Suppliers s ON s.SupplierID = p.SupplierID
                     WHERE p.IsActive = 1
                       AND p.StockQuantity <= p.ReorderLevel
-                    ORDER BY p.StockQuantity, p.ProductName;", con))
+                    ORDER BY
+                        CASE WHEN p.StockQuantity <= 0 THEN 0 ELSE 1 END,
+                        p.ProductName;", con))
                 {
                     DataTable table = new DataTable();
                     adapter.Fill(table);
                     dgvLowStock.DataSource = table;
 
+                    // Keep the list limited to two readable columns.
+                    dgvLowStock.AutoGenerateColumns = true;
+                    dgvLowStock.Columns["Product Name"].HeaderText = "Product Name";
+                    dgvLowStock.Columns["Status"].HeaderText = "Status";
+                    dgvLowStock.Columns["Product Name"].FillWeight = 70;
+                    dgvLowStock.Columns["Status"].FillWeight = 30;
+                    dgvLowStock.RowHeadersVisible = false;
+                    dgvLowStock.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
                     label9.Text = table.Rows.Count > 0
-                        ? "Low Stock List - order from supplier (" + table.Rows.Count + ")"
+                        ? "Low Stock List (" + table.Rows.Count + ")"
                         : "Low Stock List (none)";
                 }
             }
@@ -207,7 +221,6 @@ namespace Sales___Inventory_Log_In
                     "Inventory Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
         private void btnUpdateStock_Click(object sender, EventArgs e)
         {
             if (!canEdit)
@@ -346,3 +359,4 @@ namespace Sales___Inventory_Log_In
         }
     }
 }
+

@@ -31,6 +31,7 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.txtCashier = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.dtpTransactionDate = new System.Windows.Forms.DateTimePicker();
             this.txtInvoiceNumber = new System.Windows.Forms.TextBox();
@@ -53,7 +54,6 @@
             this.label10 = new System.Windows.Forms.Label();
             this.dgvCartItems = new System.Windows.Forms.DataGridView();
             this.label9 = new System.Windows.Forms.Label();
-            this.txtCashier = new System.Windows.Forms.TextBox();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -99,6 +99,14 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(852, 272);
             this.panel2.TabIndex = 18;
+            // 
+            // txtCashier
+            // 
+            this.txtCashier.Location = new System.Drawing.Point(184, 208);
+            this.txtCashier.Multiline = true;
+            this.txtCashier.Name = "txtCashier";
+            this.txtCashier.Size = new System.Drawing.Size(606, 34);
+            this.txtCashier.TabIndex = 9;
             // 
             // label6
             // 
@@ -348,14 +356,6 @@
             this.label9.Size = new System.Drawing.Size(131, 29);
             this.label9.TabIndex = 8;
             this.label9.Text = "Cart Items";
-            // 
-            // txtCashier
-            // 
-            this.txtCashier.Location = new System.Drawing.Point(200, 208);
-            this.txtCashier.Multiline = true;
-            this.txtCashier.Name = "txtCashier";
-            this.txtCashier.Size = new System.Drawing.Size(606, 34);
-            this.txtCashier.TabIndex = 9;
             // 
             // SalesTransaction
             // 

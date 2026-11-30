@@ -115,12 +115,6 @@ namespace Sales___Inventory_Log_In
 
             if (!ValidateDates())
                 return;
-            btnSearchReport.Click += btnSearchReport_Click;
-            txtSearchReport.KeyDown += delegate (object s, KeyEventArgs ev)
-            {
-                if (ev.KeyCode == Keys.Enter) { ev.SuppressKeyPress = true; btnSearchReport_Click(s, EventArgs.Empty); }
-            };
-
             reportType = "Sales";
             LoadSalesReport();
         }
@@ -496,3 +490,4 @@ namespace Sales___Inventory_Log_In
         }
     }
 }
+
