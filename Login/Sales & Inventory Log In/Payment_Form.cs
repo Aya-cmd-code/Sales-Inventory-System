@@ -596,53 +596,97 @@ namespace Sales___Inventory_Log_In
         private void receiptDocument_PrintPage(object sender, PrintPageEventArgs e)
         {
             float left = e.MarginBounds.Left;
+            float right = e.MarginBounds.Right;
+            float width = right - left;
             float y = e.MarginBounds.Top;
 
-            float colQty = left + 300;
-            float colPrice = left + 380;
-            float colSub = left + 500;
-
             string cashierName = string.IsNullOrWhiteSpace(saleCashier)
-                ? Session.DisplayName
+                ? (Session.DisplayName ?? "Cashier")
                 : saleCashier;
 
-            using (Font heading = new Font("Arial", 16, FontStyle.Bold))
-            using (Font bold = new Font("Arial", 10, FontStyle.Bold))
-            using (Font normal = new Font("Arial", 10))
-            using (StringFormat clip = new StringFormat())
+            using (Font storeFont = new Font("Arial", 14, FontStyle.Bold))
+            using (Font headingFont = new Font("Arial", 10, FontStyle.Bold))
+            using (Font normalFont = new Font("Arial", 9))
+            using (Font smallFont = new Font("Arial", 8))
+            using (Font totalFont = new Font("Arial", 10, FontStyle.Bold))
+            using (StringFormat centerFormat = new StringFormat())
+            using (StringFormat rightFormat = new StringFormat())
             {
-                clip.FormatFlags = StringFormatFlags.NoWrap;
-                clip.Trimming = StringTrimming.EllipsisCharacter;
+                centerFormat.Alignment = StringAlignment.Center;
+                rightFormat.Alignment = StringAlignment.Far;
 
-                if (receiptRowIndex == 0)
-                {
-                    e.Graphics.DrawString("SALES AND INVENTORY SYSTEM", heading, Brushes.Black, left, y);
-                    y += 32;
-                    e.Graphics.DrawString("OFFICIAL RECEIPT", bold, Brushes.Black, left, y);
-                    y += 30;
-                    e.Graphics.DrawString("Invoice: " + txtInvoiceNumber.Text, normal, Brushes.Black, left, y);
-                    y += 20;
-                    e.Graphics.DrawString("Cashier: " + cashierName, normal, Brushes.Black, left, y);
-                    y += 20;
-                    e.Graphics.DrawString("Printed by: " + Session.DisplayName + " (" + Session.Role + ")",
-                        normal, Brushes.Black, left, y);
-                    y += 20;
-                    e.Graphics.DrawString("Printed: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm"),
-                        normal, Brushes.Black, left, y);
-                    y += 30;
+                // STORE HEADER
+                e.Graphics.DrawString(
+                    "SALES & INVENTORY STORE",
+                    storeFont,
+                    Brushes.Black,
+                    new RectangleF(left, y, width, 30),
+                    centerFormat);
 
-                    e.Graphics.DrawString("Item", bold, Brushes.Black, left, y);
-                    e.Graphics.DrawString("Qty", bold, Brushes.Black, colQty, y);
-                    e.Graphics.DrawString("Price", bold, Brushes.Black, colPrice, y);
-                    e.Graphics.DrawString("Subtotal", bold, Brushes.Black, colSub, y);
-                    y += 22;
-                    e.Graphics.DrawLine(Pens.Black, left, y, e.MarginBounds.Right, y);
-                    y += 6;
-                }
+                y += 30;
 
+                e.Graphics.DrawString(
+                    "SALES RECEIPT",
+                    headingFont,
+                    Brushes.Black,
+                    new RectangleF(left, y, width, 20),
+                    centerFormat);
+
+                y += 25;
+
+                DrawReceiptLine(e.Graphics, left, right, y);
+                y += 10;
+
+                // RECEIPT DETAILS
+                e.Graphics.DrawString("Invoice: " + txtInvoiceNumber.Text,
+                    normalFont, Brushes.Black, left, y);
+                y += 18;
+
+                e.Graphics.DrawString("Date: " + DateTime.Now.ToString("MMM dd, yyyy"),
+                    normalFont, Brushes.Black, left, y);
+                y += 18;
+
+                e.Graphics.DrawString("Time: " + DateTime.Now.ToString("hh:mm tt"),
+                    normalFont, Brushes.Black, left, y);
+                y += 18;
+
+                e.Graphics.DrawString("Cashier: " + cashierName,
+                    normalFont, Brushes.Black, left, y);
+                y += 22;
+
+                DrawReceiptLine(e.Graphics, left, right, y);
+                y += 10;
+
+                // COLUMN HEADERS
+                float itemWidth = width * 0.48f;
+                float qtyWidth = width * 0.12f;
+                float priceWidth = width * 0.20f;
+                float subtotalWidth = width * 0.20f;
+
+                float qtyX = left + itemWidth;
+                float priceX = qtyX + qtyWidth;
+                float subtotalX = priceX + priceWidth;
+
+                e.Graphics.DrawString("ITEM", headingFont, Brushes.Black, left, y);
+
+                e.Graphics.DrawString("QTY", headingFont, Brushes.Black,
+                    new RectangleF(qtyX, y, qtyWidth, 18), rightFormat);
+
+                e.Graphics.DrawString("PRICE", headingFont, Brushes.Black,
+                    new RectangleF(priceX, y, priceWidth, 18), rightFormat);
+
+                e.Graphics.DrawString("AMOUNT", headingFont, Brushes.Black,
+                    new RectangleF(subtotalX, y, subtotalWidth, 18), rightFormat);
+
+                y += 22;
+
+                DrawReceiptLine(e.Graphics, left, right, y);
+                y += 8;
+
+                // ITEMS
                 while (receiptRowIndex < receiptItems.Rows.Count)
                 {
-                    if (y > e.MarginBounds.Bottom - 150)
+                    if (y > e.MarginBounds.Bottom - 180)
                     {
                         e.HasMorePages = true;
                         return;
@@ -650,33 +694,90 @@ namespace Sales___Inventory_Log_In
 
                     DataRow row = receiptItems.Rows[receiptRowIndex];
 
-                    e.Graphics.DrawString(Convert.ToString(row["ProductName"]), normal, Brushes.Black,
-                        new RectangleF(left, y, 290, 18), clip);
-                    e.Graphics.DrawString(Convert.ToString(row["Quantity"]), normal, Brushes.Black, colQty, y);
-                    e.Graphics.DrawString(Convert.ToDecimal(row["UnitPrice"]).ToString("N2"), normal, Brushes.Black, colPrice, y);
-                    e.Graphics.DrawString(Convert.ToDecimal(row["Subtotal"]).ToString("N2"), normal, Brushes.Black, colSub, y);
+                    string productName = Convert.ToString(row["ProductName"]);
+                    int quantity = Convert.ToInt32(row["Quantity"]);
+                    decimal price = Convert.ToDecimal(row["UnitPrice"]);
+                    decimal subtotal = Convert.ToDecimal(row["Subtotal"]);
 
-                    y += 20;
+                    RectangleF itemRect = new RectangleF(left, y, itemWidth - 4, 35);
+
+                    e.Graphics.DrawString(productName, smallFont, Brushes.Black,
+                        itemRect);
+
+                    e.Graphics.DrawString(quantity.ToString(),
+                        normalFont, Brushes.Black,
+                        new RectangleF(qtyX, y, qtyWidth, 20), rightFormat);
+
+                    e.Graphics.DrawString(price.ToString("N2"),
+                        normalFont, Brushes.Black,
+                        new RectangleF(priceX, y, priceWidth, 20), rightFormat);
+
+                    e.Graphics.DrawString(subtotal.ToString("N2"),
+                        normalFont, Brushes.Black,
+                        new RectangleF(subtotalX, y, subtotalWidth, 20), rightFormat);
+
+                    y += 35;
                     receiptRowIndex++;
                 }
 
-                y += 4;
-                e.Graphics.DrawLine(Pens.Black, left, y, e.MarginBounds.Right, y);
-                y += 10;
+                // TOTALS
+                y += 5;
+                DrawReceiptLine(e.Graphics, left, right, y);
+                y += 12;
 
-                e.Graphics.DrawString("Total Amount: P" + totalAmount.ToString("N2"), bold, Brushes.Black, left, y);
-                y += 22;
-                e.Graphics.DrawString("Payment: Cash", normal, Brushes.Black, left, y);
-                y += 20;
-                e.Graphics.DrawString("Cash received: P" + lastReceived.ToString("N2"), normal, Brushes.Black, left, y);
-                y += 20;
-                e.Graphics.DrawString("Change: P" + lastChange.ToString("N2"), normal, Brushes.Black, left, y);
-                y += 35;
+                e.Graphics.DrawString("TOTAL",
+                    totalFont, Brushes.Black, left, y);
 
-                e.Graphics.DrawString("Thank you for your purchase!", normal, Brushes.Black, left, y);
+                e.Graphics.DrawString("PHP " + totalAmount.ToString("N2"),
+                    totalFont, Brushes.Black,
+                    new RectangleF(left, y, width, 20), rightFormat);
+
+                y += 25;
+
+                e.Graphics.DrawString("Payment Method: Cash",
+                    normalFont, Brushes.Black, left, y);
+                y += 20;
+
+                e.Graphics.DrawString("Cash Received: PHP " + lastReceived.ToString("N2"),
+                    normalFont, Brushes.Black, left, y);
+                y += 20;
+
+                e.Graphics.DrawString("Change: PHP " + lastChange.ToString("N2"),
+                    normalFont, Brushes.Black, left, y);
+                y += 25;
+
+                DrawReceiptLine(e.Graphics, left, right, y);
+                y += 15;
+
+                // FOOTER
+                e.Graphics.DrawString(
+                    "Thank you for shopping with us!",
+                    headingFont,
+                    Brushes.Black,
+                    new RectangleF(left, y, width, 25),
+                    centerFormat);
+
+                y += 25;
+
+                e.Graphics.DrawString(
+                    "Please keep this receipt for your records.",
+                    smallFont,
+                    Brushes.Black,
+                    new RectangleF(left, y, width, 25),
+                    centerFormat);
+
+                e.HasMorePages = false;
             }
+        }
 
-            e.HasMorePages = false;
+        // Draw a separator line for receipt formatting.
+        private void DrawReceiptLine(Graphics graphics, float left, float right, float y)
+        {
+            using (Pen pen = new Pen(Color.Black, 1))
+            {
+                pen.DashStyle = System.Drawing.Drawing2D.DashStyle.Dash;
+                graphics.DrawLine(pen, left, y, right, y);
+            }
         }
 
         // ---- handlers referenced by Payment_Form.Designer.cs (keep them) ----

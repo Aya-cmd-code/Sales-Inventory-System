@@ -66,7 +66,7 @@
             this.panel1.Location = new System.Drawing.Point(-3, 0);
             this.panel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1604, 52);
+            this.panel1.Size = new System.Drawing.Size(1578, 52);
             this.panel1.TabIndex = 18;
             // 
             // label1
@@ -235,7 +235,7 @@
             this.panel3.Location = new System.Drawing.Point(468, 62);
             this.panel3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(1002, 768);
+            this.panel3.Size = new System.Drawing.Size(976, 768);
             this.panel3.TabIndex = 20;
             // 
             // dgvPaymentDetails
@@ -248,7 +248,7 @@
             this.dgvPaymentDetails.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dgvPaymentDetails.Name = "dgvPaymentDetails";
             this.dgvPaymentDetails.RowHeadersWidth = 62;
-            this.dgvPaymentDetails.Size = new System.Drawing.Size(994, 716);
+            this.dgvPaymentDetails.Size = new System.Drawing.Size(968, 716);
             this.dgvPaymentDetails.TabIndex = 14;
             // 
             // label9

@@ -26,9 +26,10 @@ namespace Sales___Inventory_Log_In
             txtInvoiceNumber.ReadOnly = true;
             txtInvoiceNumber.Text = CreateInvoiceNumber();
 
-            // The cashier is the logged-in user (shown, not editable)
-            txtCashier.ReadOnly = true;
+            // Cashier name is editable.
+            txtCashier.ReadOnly = false;
             txtCashier.Text = Session.DisplayName ?? string.Empty;
+            txtCashier.Enabled = canEdit;
 
             dtpTransactionDate.Value = DateTime.Now;
 
@@ -51,6 +52,7 @@ namespace Sales___Inventory_Log_In
             dgvCartItems.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvCartItems.MultiSelect = false;
             dgvCartItems.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
             dgvCartItems.Columns["ProductID"].Visible = false;
             dgvCartItems.Columns["AvailableStock"].Visible = false;
 
@@ -74,6 +76,7 @@ namespace Sales___Inventory_Log_In
             cmbProduct.Enabled = canEdit;
             nudQuantity.Enabled = canEdit;
             dtpTransactionDate.Enabled = canEdit;
+            txtCashier.Enabled = canEdit;
         }
 
         private string CreateInvoiceNumber()
@@ -135,6 +138,7 @@ namespace Sales___Inventory_Log_In
             }
 
             DataRowView selected = cmbProduct.SelectedItem as DataRowView;
+
             if (selected == null)
                 return;
 
@@ -265,6 +269,21 @@ namespace Sales___Inventory_Log_In
                 return;
             }
 
+            // Validate cashier name
+            string cashierName = txtCashier.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(cashierName))
+            {
+                MessageBox.Show(
+                    "Please enter the cashier's name.",
+                    "Missing Cashier Name",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                txtCashier.Focus();
+                return;
+            }
+
             int saleId = 0;
 
             try
@@ -298,8 +317,9 @@ namespace Sales___Inventory_Log_In
                                 command.Parameters["@Total"].Precision = 18;
                                 command.Parameters["@Total"].Scale = 2;
 
+                                // Save the manually entered cashier name
                                 command.Parameters.Add("@Cashier", SqlDbType.NVarChar, 100)
-                                    .Value = Session.DisplayName ?? string.Empty;
+                                    .Value = cashierName;
 
                                 saleId = Convert.ToInt32(command.ExecuteScalar());
                             }
@@ -366,7 +386,7 @@ namespace Sales___Inventory_Log_In
             PaymentRequested?.Invoke(saleId);
         }
 
-        // ---- handlers referenced by SalesTransaction.Designer.cs (keep them) ----
+        // Designer event handlers
         private void SalesTransaction_Load(object sender, EventArgs e)
         {
         }
