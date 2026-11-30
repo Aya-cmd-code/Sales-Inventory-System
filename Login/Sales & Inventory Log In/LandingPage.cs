@@ -58,8 +58,12 @@ namespace Sales___Inventory_Log_In
         {
             string role = currentRole.ToLowerInvariant();
 
+            // All three roles can generate, view, search, filter, and print reports.
+            if (string.Equals(module, "reports", StringComparison.OrdinalIgnoreCase))
+                return true;
+
             if (role.Contains("admin"))
-                return module == "products" || module == "suppliers" || module == "reports";
+                return module == "products" || module == "suppliers";
 
             if (role.Contains("cashier"))
                 return module == "sales" || module == "payment";
