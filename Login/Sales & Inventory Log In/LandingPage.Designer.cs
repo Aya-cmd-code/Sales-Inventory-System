@@ -89,7 +89,7 @@
             this.lblSupplierManagement.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblSupplierManagement.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSupplierManagement.ForeColor = System.Drawing.Color.White;
-            this.lblSupplierManagement.Location = new System.Drawing.Point(69, 538);
+            this.lblSupplierManagement.Location = new System.Drawing.Point(73, 283);
             this.lblSupplierManagement.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSupplierManagement.Name = "lblSupplierManagement";
             this.lblSupplierManagement.Size = new System.Drawing.Size(232, 43);
@@ -118,7 +118,7 @@
             this.lblReports.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblReports.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblReports.ForeColor = System.Drawing.Color.White;
-            this.lblReports.Location = new System.Drawing.Point(140, 746);
+            this.lblReports.Location = new System.Drawing.Point(140, 738);
             this.lblReports.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblReports.Name = "lblReports";
             this.lblReports.Size = new System.Drawing.Size(88, 23);
@@ -132,7 +132,7 @@
             this.lblInventoryUpdate.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblInventoryUpdate.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblInventoryUpdate.ForeColor = System.Drawing.Color.White;
-            this.lblInventoryUpdate.Location = new System.Drawing.Point(96, 643);
+            this.lblInventoryUpdate.Location = new System.Drawing.Point(102, 641);
             this.lblInventoryUpdate.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblInventoryUpdate.Name = "lblInventoryUpdate";
             this.lblInventoryUpdate.Size = new System.Drawing.Size(179, 23);
@@ -146,7 +146,7 @@
             this.lblPayment.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblPayment.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPayment.ForeColor = System.Drawing.Color.White;
-            this.lblPayment.Location = new System.Drawing.Point(136, 455);
+            this.lblPayment.Location = new System.Drawing.Point(140, 548);
             this.lblPayment.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblPayment.Name = "lblPayment";
             this.lblPayment.Size = new System.Drawing.Size(95, 23);
@@ -160,7 +160,7 @@
             this.lblSalesTransaction.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblSalesTransaction.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSalesTransaction.ForeColor = System.Drawing.Color.White;
-            this.lblSalesTransaction.Location = new System.Drawing.Point(96, 359);
+            this.lblSalesTransaction.Location = new System.Drawing.Point(96, 450);
             this.lblSalesTransaction.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSalesTransaction.Name = "lblSalesTransaction";
             this.lblSalesTransaction.Size = new System.Drawing.Size(185, 23);
@@ -174,7 +174,7 @@
             this.lblProductManagement.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblProductManagement.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblProductManagement.ForeColor = System.Drawing.Color.White;
-            this.lblProductManagement.Location = new System.Drawing.Point(81, 262);
+            this.lblProductManagement.Location = new System.Drawing.Point(85, 366);
             this.lblProductManagement.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblProductManagement.Name = "lblProductManagement";
             this.lblProductManagement.Size = new System.Drawing.Size(220, 23);
